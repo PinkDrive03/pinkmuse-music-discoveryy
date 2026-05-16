@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>PinkMuse - Your Music Persona</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            background: "#120d10",
+            textMain: "#fff8f8",
+            textMuted: "rgba(255,248,248,.72)"
+          },
+          fontFamily: {
+            sora: ["Sora", "sans-serif"],
+            hanken: ["Hanken Grotesk", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #120d10;
+      --glow-1: rgba(255, 143, 189, 0.24);
+      --glow-2: rgba(233, 213, 255, 0.18);
+      --glow-3: rgba(255, 209, 220, 0.12);
+      --accent: #ffc7dc;
+      --accent-2: #e9d5ff;
+      --accent-3: #ff8fbd;
+      --card: rgba(255, 255, 255, 0.055);
+      --border: rgba(255, 209, 220, 0.18);
+      --muted: rgba(255, 248, 248, 0.72);
+      --dark-text: #2d141c;
+    }
+
+    body.theme-dream-pop {
+      --bg-base: #120d10;
+      --glow-1: rgba(255, 143, 189, 0.25);
+      --glow-2: rgba(205, 178, 255, 0.20);
+      --glow-3: rgba(255, 209, 220, 0.14);
+      --accent: #ffc7dc;
+      --accent-2: #e9d5ff;
+      --accent-3: #ff8fbd;
+      --border: rgba(255, 199, 220, 0.22);
+    }
+
+    body.theme-lofi {
+      --bg-base: #0e1018;
+      --glow-1: rgba(145, 170, 255, 0.24);
+      --glow-2: rgba(205, 178, 255, 0.20);
+      --glow-3: rgba(123, 211, 255, 0.14);
+      --accent: #cdb2ff;
+      --accent-2: #9dd3ff;
+      --accent-3: #8fa7ff;
+      --border: rgba(205, 178, 255, 0.24);
+    }
+
+    body.theme-indie {
+      --bg-base: #151012;
+      --glow-1: rgba(255, 187, 145, 0.24);
+      --glow-2: rgba(255, 143, 189, 0.18);
+      --glow-3: rgba(233, 213, 255, 0.12);
+      --accent: #ffc39a;
+      --accent-2: #ffc7dc;
+      --accent-3: #ff9fbe;
+      --border: rgba(255, 195, 154, 0.24);
+    }
+
+    body.theme-pop {
+      --bg-base: #170d12;
+      --glow-1: rgba(255, 125, 84, 0.25);
+      --glow-2: rgba(255, 143, 189, 0.22);
+      --glow-3: rgba(255, 221, 120, 0.15);
+      --accent: #ffdd78;
+      --accent-2: #ff8fbd;
+      --accent-3: #ff7d54;
+      --border: rgba(255, 221, 120, 0.22);
+    }
+
+    body.theme-edm {
+      --bg-base: #120d18;
+      --glow-1: rgba(255, 98, 160, 0.26);
+      --glow-2: rgba(168, 134, 255, 0.24);
+      --glow-3: rgba(255, 125, 84, 0.16);
+      --accent: #ff62a0;
+      --accent-2: #a886ff;
+      --accent-3: #ff7d54;
+      --border: rgba(168, 134, 255, 0.25);
+    }
+
+    body.theme-rnb {
+      --bg-base: #130f16;
+      --glow-1: rgba(191, 133, 255, 0.24);
+      --glow-2: rgba(255, 143, 189, 0.18);
+      --glow-3: rgba(132, 108, 255, 0.14);
+      --accent: #bf85ff;
+      --accent-2: #ff8fbd;
+      --accent-3: #846cff;
+      --border: rgba(191, 133, 255, 0.24);
+    }
+
+    body.theme-acoustic {
+      --bg-base: #15110e;
+      --glow-1: rgba(255, 196, 140, 0.22);
+      --glow-2: rgba(222, 174, 120, 0.18);
+      --glow-3: rgba(255, 225, 185, 0.11);
+      --accent: #ffc48c;
+      --accent-2: #ffe1b9;
+      --accent-3: #deae78;
+      --border: rgba(255, 196, 140, 0.24);
+    }
+
+    body.theme-sleep {
+      --bg-base: #0b0f1a;
+      --glow-1: rgba(116, 138, 255, 0.22);
+      --glow-2: rgba(168, 134, 255, 0.20);
+      --glow-3: rgba(123, 211, 255, 0.12);
+      --accent: #748aff;
+      --accent-2: #a886ff;
+      --accent-3: #7bd3ff;
+      --border: rgba(116, 138, 255, 0.24);
+    }
+
+    body.theme-green {
+      --bg-base: #0d1612;
+      --glow-1: rgba(112, 242, 164, 0.22);
+      --glow-2: rgba(170, 225, 200, 0.18);
+      --glow-3: rgba(123, 211, 255, 0.10);
+      --accent: #70f2a4;
+      --accent-2: #aae1c8;
+      --accent-3: #7bd3ff;
+      --border: rgba(112, 242, 164, 0.24);
+    }
+
+    body.theme-red {
+      --bg-base: #180d0f;
+      --glow-1: rgba(255, 85, 105, 0.26);
+      --glow-2: rgba(255, 125, 84, 0.20);
+      --glow-3: rgba(255, 143, 189, 0.14);
+      --accent: #ff5a6f;
+      --accent-2: #ff9b5f;
+      --accent-3: #ff8fbd;
+      --border: rgba(255, 90, 111, 0.26);
+    }
+
+    body.theme-gold {
+      --bg-base: #17110a;
+      --glow-1: rgba(255, 221, 120, 0.24);
+      --glow-2: rgba(255, 166, 87, 0.18);
+      --glow-3: rgba(255, 143, 189, 0.12);
+      --accent: #ffdd78;
+      --accent-2: #ffa657;
+      --accent-3: #ffc7dc;
+      --border: rgba(255, 221, 120, 0.25);
+    }
+
+    body.theme-blue {
+      --bg-base: #0b101a;
+      --glow-1: rgba(123, 211, 255, 0.22);
+      --glow-2: rgba(116, 138, 255, 0.18);
+      --glow-3: rgba(205, 178, 255, 0.12);
+      --accent: #7bd3ff;
+      --accent-2: #748aff;
+      --accent-3: #cdb2ff;
+      --border: rgba(123, 211, 255, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Hanken Grotesk", sans-serif;
+      background:
+        radial-gradient(circle at 18% 10%, var(--glow-1), transparent 30%),
+        radial-gradient(circle at 82% 16%, var(--glow-2), transparent 32%),
+        radial-gradient(circle at 50% 78%, var(--glow-3), transparent 36%),
+        var(--bg-base);
+      color: #fff8f8;
+      transition: background 0.8s ease;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image:
+        linear-gradient(rgba(255,255,255,.42) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.42) 1px, transparent 1px);
+      background-size: 44px 44px;
+      z-index: 0;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .glass {
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow:
+        0 24px 80px color-mix(in srgb, var(--accent) 13%, transparent),
+        inset 0 1px 0 rgba(255,255,255,.08);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      transition: all 0.35s ease;
+    }
+
+    .glass:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 28px 90px color-mix(in srgb, var(--accent) 20%, transparent),
+        inset 0 1px 0 rgba(255,255,255,.1);
+    }
+
+    .hero-glow {
+      background:
+        radial-gradient(circle at 20% 20%, var(--glow-1), transparent 35%),
+        radial-gradient(circle at 80% 30%, var(--glow-2), transparent 32%),
+        radial-gradient(circle at 50% 90%, var(--glow-3), transparent 38%);
+    }
+
+    .accent-text {
+      color: var(--accent);
+    }
+
+    .accent-muted {
+      color: var(--muted);
+    }
+
+    .accent-border {
+      border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+    }
+
+    .accent-gradient {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--dark-text);
+    }
+
+    .dna-fill {
+      background: linear-gradient(90deg, var(--accent-3), var(--accent), var(--accent-2));
+      box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+
+    .sound-bar {
+      background: linear-gradient(to top, var(--accent-3), var(--accent-2));
+      animation: equalize 1.15s ease-in-out infinite;
+      transform-origin: bottom;
+    }
+
+    .sound-bar:nth-child(2) { animation-delay: .12s; }
+    .sound-bar:nth-child(3) { animation-delay: .24s; }
+    .sound-bar:nth-child(4) { animation-delay: .36s; }
+    .sound-bar:nth-child(5) { animation-delay: .48s; }
+    .sound-bar:nth-child(6) { animation-delay: .6s; }
+    .sound-bar:nth-child(7) { animation-delay: .72s; }
+
+    @keyframes equalize {
+      0%, 100% { transform: scaleY(.55); opacity: .65; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    .float-card {
+      animation: floaty 4.5s ease-in-out infinite;
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .shine {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shine::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-120%);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.25), transparent);
+      animation: shineMove 3.2s infinite;
+    }
+
+    @keyframes shineMove {
+      0% { transform: translateX(-120%); }
+      55%, 100% { transform: translateX(120%); }
+    }
+
+    .track-art {
+      background:
+        radial-gradient(circle at 25% 20%, var(--accent), transparent 22%),
+        radial-gradient(circle at 80% 20%, var(--accent-2), transparent 26%),
+        radial-gradient(circle at 50% 75%, var(--accent-3), transparent 30%),
+        linear-gradient(135deg, #21181d, var(--bg-base));
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 4rem;
+      }
+    }
+  </style>
+</head>
+
+<body class="theme-dream-pop text-text-main min-h-screen overflow-x-hidden">
+  <header class="sticky top-0 z-50 bg-[rgba(18,13,16,.78)] backdrop-blur-2xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-5 md:px-16 py-4 flex items-center justify-between">
+      <a href="index.html" class="font-sora font-extrabold text-2xl tracking-tight accent-text">
+        PinkMuse
+      </a>
+
+      <nav class="hidden md:flex items-center gap-10 text-sm font-bold tracking-wide">
+        <a href="index.html" class="accent-muted hover:accent-text transition">Home</a>
+        <a href="survey.html" class="accent-muted hover:accent-text transition">Discover</a>
+        <a href="trends.html" class="accent-muted hover:accent-text transition">Trends</a>
+        <a href="tracking.html" class="accent-muted hover:accent-text transition">Profile</a>
+        <a href="result.html" class="accent-text border-b pb-1 accent-border">Your Vibe</a>
+      </nav>
+
+      <a href="tracking.html" class="w-11 h-11 rounded-full glass flex items-center justify-center hover:scale-105 transition" title="Open profile tracking">
+        <span class="material-symbols-outlined accent-text">account_circle</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <section class="relative hero-glow px-5 md:px-16 pt-16 md:pt-24 pb-12">
+      <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[78vw] h-[78vw] max-w-[760px] max-h-[760px] rounded-full blur-[120px] -z-10" style="background: color-mix(in srgb, var(--accent) 12%, transparent);"></div>
+
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1.15fr_.85fr] gap-8 lg:gap-12 items-center">
+        <div>
+          <div class="inline-flex items-center gap-2 rounded-full border accent-border bg-white/5 px-4 py-2 text-sm accent-text mb-6">
+            <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+            AI-powered music personality result
+          </div>
+
+          <p class="uppercase tracking-[0.35em] accent-text text-xs font-bold mb-4">
+            Your Sonic Vibe Is
+          </p>
+
+          <h1 class="hero-title font-sora text-5xl md:text-7xl lg:text-8xl font-extrabold leading-[0.95] tracking-[-0.05em] mb-6">
+            <span id="predictedVibe">Dream Pop</span>
+          </h1>
+
+          <p id="personaDescription" class="max-w-2xl text-lg md:text-xl accent-muted leading-8 mb-8">
+            You are drawn to soft, cinematic, and emotional sounds. Your music taste feels dreamy, reflective, and beautifully atmospheric.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4">
+            <button id="listenBtn" class="shine rounded-full accent-gradient px-8 py-4 font-bold hover:-translate-y-1 transition flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">play_arrow</span>
+              Listen Now
+            </button>
+
+            <button id="shareBtn" class="rounded-full glass px-8 py-4 font-bold accent-text hover:-translate-y-1 transition flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined">ios_share</span>
+              Share Result
+            </button>
+
+            <a href="survey.html" class="rounded-full border accent-border px-8 py-4 font-bold accent-text hover:bg-white/5 hover:-translate-y-1 transition flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined">refresh</span>
+              Retake Quiz
+            </a>
+          </div>
+        </div>
+
+        <aside class="glass rounded-[2rem] p-6 md:p-8 float-card">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <p class="text-sm uppercase tracking-[0.24em] accent-text font-bold">Music Persona</p>
+              <h2 id="personaName" class="font-sora text-3xl md:text-4xl font-bold mt-2">The Midnight Dreamer</h2>
+            </div>
+
+            <div class="w-14 h-14 rounded-2xl flex items-center justify-center" style="background: color-mix(in srgb, var(--accent) 15%, transparent);">
+              <span class="material-symbols-outlined accent-text text-[34px]">graphic_eq</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 mb-7">
+            <div class="rounded-2xl bg-white/[0.055] p-4 border border-white/10">
+              <p class="accent-muted text-sm">Match Score</p>
+              <p id="matchScore" class="font-sora text-3xl font-bold accent-text mt-1">92%</p>
+            </div>
+
+            <div class="rounded-2xl bg-white/[0.055] p-4 border border-white/10">
+              <p class="accent-muted text-sm">Mood Color</p>
+              <p id="moodColor" class="font-sora text-3xl font-bold accent-text mt-1">Rose Quartz</p>
+            </div>
+          </div>
+
+          <div class="flex items-end justify-center gap-2 h-28 mb-6">
+            <div class="sound-bar w-4 h-12 rounded-full"></div>
+            <div class="sound-bar w-4 h-20 rounded-full"></div>
+            <div class="sound-bar w-4 h-14 rounded-full"></div>
+            <div class="sound-bar w-4 h-28 rounded-full"></div>
+            <div class="sound-bar w-4 h-16 rounded-full"></div>
+            <div class="sound-bar w-4 h-24 rounded-full"></div>
+            <div class="sound-bar w-4 h-10 rounded-full"></div>
+          </div>
+
+          <p class="accent-muted leading-7">
+            PinkMuse turns your answers into a full music identity: not just one genre, but a vibe profile, mood explanation, and track direction.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="px-5 md:px-16 py-10">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="glass rounded-3xl p-5">
+          <p class="accent-muted text-sm mb-2">Main Vibe</p>
+          <p id="mainVibeCard" class="font-sora text-2xl font-bold accent-text">Dream Pop</p>
+        </div>
+
+        <div class="glass rounded-3xl p-5">
+          <p class="accent-muted text-sm mb-2">Secondary Vibe</p>
+          <p id="secondaryVibeCard" class="font-sora text-2xl font-bold accent-text">Indie Pop</p>
+        </div>
+
+        <div class="glass rounded-3xl p-5">
+          <p class="accent-muted text-sm mb-2">Sound Mission</p>
+          <p id="missionCard" class="font-sora text-2xl font-bold accent-text">Emotional Reset</p>
+        </div>
+
+        <div class="glass rounded-3xl p-5">
+          <p class="accent-muted text-sm mb-2">Best Moment</p>
+          <p id="momentCard" class="font-sora text-2xl font-bold accent-text">Midnight</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-5 md:px-16 py-8">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="glass rounded-[2rem] p-6">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="font-sora text-2xl font-bold">Your Music DNA</h2>
+            <span class="material-symbols-outlined accent-text">tune</span>
+          </div>
+          <div id="dnaList" class="space-y-5"></div>
+        </div>
+
+        <div class="glass rounded-[2rem] p-6">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="font-sora text-2xl font-bold">Top Vibe Matches</h2>
+            <span class="material-symbols-outlined accent-text">stacked_bar_chart</span>
+          </div>
+          <div id="matchList" class="space-y-5"></div>
+        </div>
+
+        <div class="glass rounded-[2rem] p-6">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="font-sora text-2xl font-bold">Why This Vibe?</h2>
+            <span class="material-symbols-outlined accent-text">psychology</span>
+          </div>
+          <ul id="reasonList" class="space-y-4 accent-muted leading-7"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-5 md:px-16 py-8">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="glass rounded-3xl p-5">
+          <p class="accent-muted text-sm mb-2">Stress Level</p>
+          <p id="stressCard" class="font-sora text-2xl font-bold accent-text">50%</p>
+        </div>
+
+        <div class="glass rounded-3xl p-5">
+          <p class="accent-muted text-sm mb-2">Energy Level</p>
+          <p id="energyCard" class="font-sora text-2xl font-bold accent-text">70%</p>
+        </div>
+
+        <div class="glass rounded-3xl p-5">
+          <p class="accent-muted text-sm mb-2">Lyrics Mode</p>
+          <p id="lyricsCard" class="font-sora text-2xl font-bold accent-text">Soft Vocals</p>
+        </div>
+
+        <div class="glass rounded-3xl p-5">
+          <p class="accent-muted text-sm mb-2">Discovery Mode</p>
+          <p id="discoveryCard" class="font-sora text-2xl font-bold accent-text">Balanced</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tracksSection" class="px-5 md:px-16 py-10">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <p class="uppercase tracking-[0.28em] accent-text text-xs font-bold mb-3">
+              Curated for this vibe
+              <span id="vibeLabel" class="accent-muted tracking-normal normal-case"></span>
+            </p>
+            <h2 class="font-sora text-3xl md:text-5xl font-extrabold tracking-[-0.04em]">
+              Your starter playlist
+            </h2>
+          </div>
+
+          <p class="accent-muted max-w-md leading-7">
+            These tracks are designed to match your persona, mood intensity, and listening atmosphere.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <article class="group glass rounded-[2rem] p-5 hover:-translate-y-2 transition duration-300">
+            <div class="track-art relative aspect-square rounded-[1.5rem] overflow-hidden mb-5">
+              <div class="absolute inset-0 bg-black/15"></div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div class="w-28 h-28 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 flex items-center justify-center group-hover:scale-110 transition">
+                  <span class="material-symbols-outlined accent-text text-[56px]" style="font-variation-settings:'FILL' 1;">play_circle</span>
+                </div>
+              </div>
+              <div class="absolute bottom-5 left-5 right-5">
+                <p class="text-xs uppercase tracking-[0.22em] text-white/70">Track 01</p>
+              </div>
+            </div>
+            <h3 class="font-sora text-xl font-bold" id="track1Title">Midnight Echoes</h3>
+            <p class="accent-muted mt-2" id="track1Artist">Lunar Waves</p>
+          </article>
+
+          <article class="group glass rounded-[2rem] p-5 hover:-translate-y-2 transition duration-300">
+            <div class="track-art relative aspect-square rounded-[1.5rem] overflow-hidden mb-5">
+              <div class="absolute inset-0 bg-black/15"></div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div class="w-28 h-28 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 flex items-center justify-center group-hover:scale-110 transition">
+                  <span class="material-symbols-outlined accent-text text-[56px]" style="font-variation-settings:'FILL' 1;">play_circle</span>
+                </div>
+              </div>
+              <div class="absolute bottom-5 left-5 right-5">
+                <p class="text-xs uppercase tracking-[0.22em] text-white/70">Track 02</p>
+              </div>
+            </div>
+            <h3 class="font-sora text-xl font-bold" id="track2Title">Velvet Skies</h3>
+            <p class="accent-muted mt-2" id="track2Artist">The Sleepers</p>
+          </article>
+
+          <article class="group glass rounded-[2rem] p-5 hover:-translate-y-2 transition duration-300">
+            <div class="track-art relative aspect-square rounded-[1.5rem] overflow-hidden mb-5">
+              <div class="absolute inset-0 bg-black/15"></div>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div class="w-28 h-28 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 flex items-center justify-center group-hover:scale-110 transition">
+                  <span class="material-symbols-outlined accent-text text-[56px]" style="font-variation-settings:'FILL' 1;">play_circle</span>
+                </div>
+              </div>
+              <div class="absolute bottom-5 left-5 right-5">
+                <p class="text-xs uppercase tracking-[0.22em] text-white/70">Track 03</p>
+              </div>
+            </div>
+            <h3 class="font-sora text-xl font-bold" id="track3Title">Static Bliss</h3>
+            <p class="accent-muted mt-2" id="track3Artist">Neon Currents</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-5 md:px-16 py-10 pb-24">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[.8fr_1.2fr] gap-5">
+        <div class="glass rounded-[2rem] p-7">
+          <p class="uppercase tracking-[0.28em] accent-text text-xs font-bold mb-3">
+            Listening ritual
+          </p>
+          <h2 class="font-sora text-3xl font-bold mb-4">How to enjoy this vibe</h2>
+          <p id="ritualText" class="accent-muted leading-8">
+            Put this on during a quiet night, dim the lights, and let the songs become a soft background for your thoughts.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="glass rounded-[2rem] p-6">
+            <span class="material-symbols-outlined accent-text text-[34px]">dark_mode</span>
+            <h3 class="font-sora text-xl font-bold mt-4 mb-2">Best Time</h3>
+            <p id="bestTime" class="accent-muted">Late night</p>
+          </div>
+
+          <div class="glass rounded-[2rem] p-6">
+            <span class="material-symbols-outlined accent-text text-[34px]">palette</span>
+            <h3 class="font-sora text-xl font-bold mt-4 mb-2">Aesthetic</h3>
+            <p id="aesthetic" class="accent-muted">Soft neon, dreamy pink, blurred city lights</p>
+          </div>
+
+          <div class="glass rounded-[2rem] p-6">
+            <span class="material-symbols-outlined accent-text text-[34px]">favorite</span>
+            <h3 class="font-sora text-xl font-bold mt-4 mb-2">Feeling</h3>
+            <p id="feeling" class="accent-muted">Calm, nostalgic, emotional</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="h-24 md:hidden"></div>
+  </main>
+
+  <nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-[rgba(18,13,16,.84)] backdrop-blur-2xl border-t border-white/10">
+    <a href="index.html" class="flex flex-col items-center accent-muted">
+      <span class="material-symbols-outlined">home</span>
+      <span class="text-xs mt-1">Home</span>
+    </a>
+
+    <a href="survey.html" class="flex flex-col items-center accent-muted">
+      <span class="material-symbols-outlined">music_note</span>
+      <span class="text-xs mt-1">Discover</span>
+    </a>
+
+    <a href="trends.html" class="flex flex-col items-center accent-muted">
+      <span class="material-symbols-outlined">trending_up</span>
+      <span class="text-xs mt-1">Trends</span>
+    </a>
+
+    <a href="tracking.html" class="flex flex-col items-center accent-muted">
+      <span class="material-symbols-outlined">account_circle</span>
+      <span class="text-xs mt-1">Profile</span>
+    </a>
+
+    <a href="result.html" class="flex flex-col items-center accent-text">
+      <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">auto_awesome</span>
+      <span class="text-xs mt-1">Result</span>
+    </a>
+  </nav>
+
+  <script>
+    const vibeLibrary = {
+      "Dream Pop": {
+        theme: "theme-dream-pop",
+        persona: "The Midnight Dreamer",
+        description: "You are drawn to soft, cinematic, and emotional sounds. Your music taste feels dreamy, reflective, and beautifully atmospheric.",
+        matchScore: 92,
+        moodColor: "Rose Quartz",
+        secondary: "Indie Pop",
+        mission: "Emotional Reset",
+        moment: "Midnight",
+        dna: { Dreamy: 96, Emotional: 88, Chill: 90, Energetic: 38, Danceable: 46 },
+        matches: [["Dream Pop", 92], ["Indie Pop", 81], ["Lo-fi Chill", 76]],
+        reasons: [
+          "Your answers suggest a calm and reflective listening mood.",
+          "Your energy level leans toward soft, atmospheric, and emotional sounds.",
+          "Your overall profile matches dreamy textures, floating vocals, and late-night melodies."
+        ],
+        tracks: [["Midnight Echoes", "Lunar Waves"], ["Velvet Skies", "The Sleepers"], ["Static Bliss", "Neon Currents"]],
+        ritual: "Put this on during a quiet night, dim the lights, and let the songs become a soft background for your thoughts.",
+        bestTime: "Late night",
+        aesthetic: "Soft neon, dreamy pink, blurred city lights",
+        feeling: "Calm, nostalgic, emotional"
+      },
+
+      "Lo-fi Chill": {
+        theme: "theme-lofi",
+        persona: "The Calm Listener",
+        description: "You prefer cozy, low-pressure music that helps you focus and breathe. Your vibe is peaceful, relaxed, and easygoing.",
+        matchScore: 91,
+        moodColor: "Lavender Blue",
+        secondary: "Acoustic",
+        mission: "Deep Focus",
+        moment: "Study time",
+        dna: { Dreamy: 78, Emotional: 66, Chill: 97, Energetic: 24, Danceable: 32 },
+        matches: [["Lo-fi Chill", 91], ["Dream Pop", 73], ["Acoustic", 68]],
+        reasons: [
+          "Your profile suggests low-energy and relaxing music preferences.",
+          "Your mood matches soft beats and gentle background textures.",
+          "Your listening style fits study, comfort, and peaceful routines."
+        ],
+        tracks: [["Coffee Window", "Soft Static"], ["Rainy Desk", "Mira Notes"], ["Slow Morning", "Tape Garden"]],
+        ritual: "Use this vibe as your focus soundtrack. It is perfect for studying, planning, coding, or just slowing everything down.",
+        bestTime: "Study time",
+        aesthetic: "Warm desk lamp, rain, lavender screen glow",
+        feeling: "Peaceful, focused, cozy"
+      },
+
+      "Indie Pop": {
+        theme: "theme-indie",
+        persona: "The Soft Explorer",
+        description: "You love music that feels personal, creative, and warm. Your sound is expressive, colorful, and effortlessly charming.",
+        matchScore: 89,
+        moodColor: "Soft Peach",
+        secondary: "Dream Pop",
+        mission: "Creative Flow",
+        moment: "Golden hour",
+        dna: { Dreamy: 74, Emotional: 82, Chill: 70, Energetic: 58, Danceable: 65 },
+        matches: [["Indie Pop", 89], ["Dream Pop", 78], ["Alternative Pop", 71]],
+        reasons: [
+          "Your choices show a preference for expressive and personal sounds.",
+          "Your vibe fits music that feels soft but still memorable.",
+          "Your listening pattern suggests you enjoy creative melodies and warm storytelling."
+        ],
+        tracks: [["Sunset Polaroid", "June Avenue"], ["Little Sparks", "Paper Hearts"], ["Sofa Song", "Mellow City"]],
+        ritual: "Play this while walking, journaling, or doing something creative. This vibe works best when life feels a little cinematic.",
+        bestTime: "Golden hour",
+        aesthetic: "Film grain, soft sunlight, pastel street scenes",
+        feeling: "Warm, creative, expressive"
+      },
+
+      "Pop": {
+        theme: "theme-pop",
+        persona: "The Bright Star",
+        description: "You enjoy catchy, energetic, and easy-to-love songs. Your taste is bright, confident, and full of feel-good hooks.",
+        matchScore: 90,
+        moodColor: "Golden Glow",
+        secondary: "Dance Pop",
+        mission: "Confidence Boost",
+        moment: "Anytime",
+        dna: { Dreamy: 50, Emotional: 68, Chill: 42, Energetic: 88, Danceable: 92 },
+        matches: [["Pop", 90], ["Dance Pop", 82], ["R&B Pop", 72]],
+        reasons: [
+          "Your energy level fits catchy and mood-boosting sounds.",
+          "Your choices suggest you enjoy memorable hooks and polished melodies.",
+          "Your listening habits match popular, expressive, and upbeat music."
+        ],
+        tracks: [["Glitter Rush", "Nova Rae"], ["Main Character", "Pink Avenue"], ["Sweet Signal", "Luna Belle"]],
+        ritual: "Play this when you need a confidence boost. This vibe is made for getting ready, walking fast, and feeling main-character energy.",
+        bestTime: "Anytime",
+        aesthetic: "Bright lights, glossy pink, city pop energy",
+        feeling: "Fun, confident, energetic"
+      },
+
+      "EDM": {
+        theme: "theme-edm",
+        persona: "The Neon Charger",
+        description: "You need music with pulse, movement, and adrenaline. Your sound is bold, electric, and built for momentum.",
+        matchScore: 93,
+        moodColor: "Red Pulse",
+        secondary: "Pop",
+        mission: "Energy Boost",
+        moment: "Workout night",
+        dna: { Dreamy: 28, Emotional: 55, Chill: 18, Energetic: 98, Danceable: 96 },
+        matches: [["EDM", 93], ["Pop", 84], ["R&B", 68]],
+        reasons: [
+          "Your answers point toward high energy and a need for momentum.",
+          "Your current vibe fits stronger beats, drops, and bright electronic textures.",
+          "PinkMuse prioritized movement, power, and a more vibrant sonic atmosphere."
+        ],
+        tracks: [["Neon Pulse", "Voltage Room"], ["Afterglow Run", "DJ Aurora"], ["Hyper Bloom", "Pixel Hearts"]],
+        ritual: "Use this vibe when you need to move, reset your energy, or turn an ordinary moment into a high-speed scene.",
+        bestTime: "Workout night",
+        aesthetic: "Neon lights, fast streets, glowing purple club energy",
+        feeling: "Powerful, awake, unstoppable"
+      },
+
+      "R&B": {
+        theme: "theme-rnb",
+        persona: "The Velvet Soul",
+        description: "You connect with smooth emotion, soft rhythm, and late-night honesty. Your vibe is intimate, stylish, and soulful.",
+        matchScore: 88,
+        moodColor: "Velvet Violet",
+        secondary: "Dream Pop",
+        mission: "Emotional Healing",
+        moment: "Late evening",
+        dna: { Dreamy: 72, Emotional: 92, Chill: 70, Energetic: 50, Danceable: 64 },
+        matches: [["R&B", 88], ["Dream Pop", 80], ["Acoustic", 70]],
+        reasons: [
+          "Your answers suggest emotional listening with a smooth rhythm.",
+          "Your mood fits expressive vocals and warm atmospheric production.",
+          "PinkMuse matched you with music that feels personal, stylish, and reflective."
+        ],
+        tracks: [["Velvet Room", "Ari Moon"], ["Slow Signal", "Noah Vale"], ["Purple Letters", "Mina Sol"]],
+        ritual: "Play this when you want to sit with your feelings without making the moment too heavy.",
+        bestTime: "Late evening",
+        aesthetic: "Dim room, violet lights, velvet shadows",
+        feeling: "Smooth, emotional, intimate"
+      },
+
+      "Acoustic": {
+        theme: "theme-acoustic",
+        persona: "The Warm Storyteller",
+        description: "You are pulled toward honest, organic, and comforting sounds. Your music taste values warmth, simplicity, and feeling.",
+        matchScore: 86,
+        moodColor: "Warm Amber",
+        secondary: "Lo-fi Chill",
+        mission: "Gentle Comfort",
+        moment: "Slow morning",
+        dna: { Dreamy: 64, Emotional: 84, Chill: 88, Energetic: 30, Danceable: 28 },
+        matches: [["Acoustic", 86], ["Lo-fi Chill", 75], ["Dream Pop", 69]],
+        reasons: [
+          "Your profile suggests you prefer soft and natural textures.",
+          "Your stress and energy pattern fits gentle sounds rather than intense beats.",
+          "PinkMuse matched you with music that feels close, warm, and human."
+        ],
+        tracks: [["Wooden Heart", "Elli Vale"], ["Soft Kitchen Light", "Mara June"], ["Small Window", "The Quiet Days"]],
+        ritual: "Use this vibe for mornings, journaling, or moments where you want music to feel like a quiet conversation.",
+        bestTime: "Slow morning",
+        aesthetic: "Coffee, sunlight, warm wood, soft notebook pages",
+        feeling: "Warm, honest, grounded"
+      },
+
+      "Ambient Sleep": {
+        theme: "theme-sleep",
+        persona: "The Night Drifter",
+        description: "You need sound that melts into the background and helps your thoughts slow down. Your vibe is weightless, calm, and nocturnal.",
+        matchScore: 94,
+        moodColor: "Deep Blue",
+        secondary: "Lo-fi Chill",
+        mission: "Sleep Mode",
+        moment: "Before sleep",
+        dna: { Dreamy: 88, Emotional: 55, Chill: 99, Energetic: 12, Danceable: 10 },
+        matches: [["Ambient Sleep", 94], ["Lo-fi Chill", 80], ["Acoustic", 60]],
+        reasons: [
+          "Your answers suggest very low energy and a need for calm.",
+          "Your stress pattern fits slow, spacious, and low-pressure sounds.",
+          "PinkMuse selected a soundscape that supports rest, breathing, and sleep."
+        ],
+        tracks: [["Blue Static", "Moon Archive"], ["Weightless Room", "Sora Field"], ["Slow Orbit", "Night Garden"]],
+        ritual: "Play this softly before sleeping. Let it become part of the room instead of the center of attention.",
+        bestTime: "Before sleep",
+        aesthetic: "Dark blue room, soft stars, quiet ceiling shadows",
+        feeling: "Weightless, safe, sleepy"
+      }
+    };
+
+    const themeClasses = [
+      "theme-dream-pop",
+      "theme-lofi",
+      "theme-indie",
+      "theme-pop",
+      "theme-edm",
+      "theme-rnb",
+      "theme-acoustic",
+      "theme-sleep",
+      "theme-green",
+      "theme-red",
+      "theme-gold",
+      "theme-blue"
+    ];
+
+    function normalizeVibeName(raw) {
+      if (!raw) return "Dream Pop";
+
+      const text = String(raw).trim();
+      const exact = Object.keys(vibeLibrary).find(key => key.toLowerCase() === text.toLowerCase());
+      if (exact) return exact;
+
+      const lower = text.toLowerCase();
+
+      if (lower.includes("dream")) return "Dream Pop";
+      if (lower.includes("lo-fi") || lower.includes("lofi") || lower.includes("chill")) return "Lo-fi Chill";
+      if (lower.includes("indie")) return "Indie Pop";
+      if (lower.includes("edm")) return "EDM";
+      if (lower.includes("r&b") || lower.includes("rnb")) return "R&B";
+      if (lower.includes("acoustic")) return "Acoustic";
+      if (lower.includes("ambient") || lower.includes("sleep")) return "Ambient Sleep";
+      if (lower.includes("pop")) return "Pop";
+
+      return "Dream Pop";
+    }
+
+    function safeJsonParse(value, fallback) {
+      try {
+        return value ? JSON.parse(value) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function getStoredResult() {
+      return safeJsonParse(localStorage.getItem("pinkmuseResult") || localStorage.getItem("pinkmuse_result"), null);
+    }
+
+    function getStoredSurveyData() {
+      return safeJsonParse(localStorage.getItem("pinkmuseSurveyData"), {});
+    }
+
+    function readResultFromPageData() {
+      const params = new URLSearchParams(window.location.search);
+      const fromUrl =
+        params.get("vibe") ||
+        params.get("result") ||
+        params.get("genre") ||
+        params.get("predictedVibe");
+
+      if (fromUrl) return { predictedVibe: fromUrl };
+
+      const fullResult = getStoredResult();
+      if (fullResult) return fullResult;
+
+      const simple =
+        localStorage.getItem("predictedVibe") ||
+        localStorage.getItem("vibe") ||
+        localStorage.getItem("result") ||
+        localStorage.getItem("musicVibe");
+
+      if (simple) return { predictedVibe: simple };
+
+      return { predictedVibe: "Dream Pop" };
+    }
+
+    function getDynamicColorProfile(vibeName, result, surveyData) {
+      const mood = result.mood || surveyData.mood || "";
+      const mission = result.mission || surveyData.mission || "";
+      const stress = Number(result.stressLevel ?? surveyData.stress ?? 50);
+      const energy = Number(result.energyLevel ?? surveyData.energy ?? 70);
+
+      if (vibeName === "Lo-fi Chill") {
+        if (stress >= 70 || mission === "calm") return { theme: "theme-green", color: "Healing Green" };
+        return { theme: "theme-blue", color: "Lavender Blue" };
+      }
+
+      if (vibeName === "Ambient Sleep") return { theme: "theme-blue", color: "Deep Blue" };
+      if (vibeName === "EDM") return { theme: "theme-red", color: "Red Pulse" };
+      if (vibeName === "Pop") return { theme: "theme-gold", color: "Golden Glow" };
+      if (vibeName === "R&B") return { theme: "theme-rnb", color: stress >= 70 ? "Blue Violet" : "Velvet Violet" };
+      if (vibeName === "Acoustic") return { theme: "theme-acoustic", color: "Warm Amber" };
+      if (vibeName === "Indie Pop") return { theme: "theme-indie", color: "Soft Peach" };
+
+      if (vibeName === "Dream Pop") {
+        if (mood === "sad" || mission === "heal") return { theme: "theme-rnb", color: "Blue Violet" };
+        return { theme: "theme-dream-pop", color: "Rose Quartz" };
+      }
+
+      if (mission === "sleep") return { theme: "theme-blue", color: "Deep Blue" };
+      if (mission === "hype" || mood === "fire" || energy >= 85) return { theme: "theme-red", color: "Neon Flame" };
+      if (mission === "confidence" || mood === "happy") return { theme: "theme-gold", color: "Sunshine" };
+      if (mission === "calm" || mission === "focus" || mood === "chill") return { theme: "theme-green", color: "Mint Green" };
+
+      return { theme: "theme-dream-pop", color: "Rose Quartz" };
+    }
+
+    function applyDynamicTheme(vibeName, result, surveyData) {
+      const colorProfile = getDynamicColorProfile(vibeName, result, surveyData);
+      document.body.classList.remove(...themeClasses);
+      document.body.classList.add(colorProfile.theme);
+      return colorProfile;
+    }
+
+    function setText(id, value) {
+      const el = document.getElementById(id);
+      if (el && value !== undefined && value !== null) el.textContent = value;
+    }
+
+    function labelize(value) {
+      const labels = {
+        instrumental: "Instrumental",
+        soft_vocals: "Soft Vocals",
+        full_lyrics: "Full Lyrics",
+        safe: "Safe",
+        balanced: "Balanced",
+        surprise: "Surprise Me",
+        focus: "Focus",
+        calm: "Calm",
+        hype: "Hype",
+        sleep: "Sleep",
+        heal: "Healing",
+        confidence: "Confidence"
+      };
+
+      return labels[value] || String(value || "Balanced").replaceAll("_", " ");
+    }
+
+    function normalizeTopVibes(topVibes, baseVibe) {
+      if (Array.isArray(topVibes) && topVibes.length > 0) {
+        return topVibes.slice(0, 3).map(item => {
+          if (Array.isArray(item)) return [normalizeVibeName(item[0]), Number(item[1]) || 70];
+          return [normalizeVibeName(item.name || item.vibe || item.label), Number(item.score) || 70];
+        });
+      }
+
+      return baseVibe.matches || [["Dream Pop", 92], ["Indie Pop", 80], ["Lo-fi Chill", 76]];
+    }
+
+    function renderBarList(targetId, items) {
+      const target = document.getElementById(targetId);
+      if (!target) return;
+
+      target.innerHTML = Object.entries(items).map(([name, score]) => `
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="accent-muted">${name}</span>
+            <strong class="accent-text">${score}%</strong>
+          </div>
+          <div class="h-3 rounded-full bg-white/10 overflow-hidden">
+            <div class="dna-fill h-full rounded-full" style="width:${score}%"></div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderMatchList(matches) {
+      const target = document.getElementById("matchList");
+      if (!target) return;
+
+      target.innerHTML = matches.map(([name, score], index) => `
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="accent-muted">${index + 1}. ${name}</span>
+            <strong class="accent-text">${score}%</strong>
+          </div>
+          <div class="h-3 rounded-full bg-white/10 overflow-hidden">
+            <div class="dna-fill h-full rounded-full" style="width:${score}%"></div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderReasons(reasons) {
+      const target = document.getElementById("reasonList");
+      if (!target) return;
+
+      target.innerHTML = reasons.map(reason => `
+        <li class="flex gap-3">
+          <span class="material-symbols-outlined accent-text text-[20px] mt-1">check_circle</span>
+          <span>${reason}</span>
+        </li>
+      `).join("");
+    }
+
+    function adjustDna(baseDna, result, surveyData) {
+      const dna = { ...baseDna };
+      const energy = Number(result.energyLevel ?? surveyData.energy ?? 70);
+      const stress = Number(result.stressLevel ?? surveyData.stress ?? 50);
+
+      dna.Energetic = Math.max(10, Math.min(98, Math.round((dna.Energetic + energy) / 2)));
+      dna.Chill = Math.max(10, Math.min(99, Math.round((dna.Chill + (100 - energy) + (stress > 65 ? 12 : 0)) / 2)));
+      dna.Emotional = Math.max(10, Math.min(98, Math.round(dna.Emotional + (stress > 70 ? 6 : 0))));
+
+      return dna;
+    }
+
+    function renderResult(resultInput) {
+      const result = typeof resultInput === "string" ? { predictedVibe: resultInput } : (resultInput || {});
+      const surveyData = getStoredSurveyData();
+
+      const vibeName = normalizeVibeName(
+        result.predictedVibe ||
+        result.vibe ||
+        result.result ||
+        result.genre ||
+        result.prediction ||
+        result.label ||
+        "Dream Pop"
+      );
+
+      const baseVibe = vibeLibrary[vibeName] || vibeLibrary["Dream Pop"];
+      const topVibes = normalizeTopVibes(result.topVibes, baseVibe);
+      const mainScore = Number(result.matchScore || topVibes[0]?.[1] || baseVibe.matchScore || 90);
+      const secondary = topVibes[1]?.[0] || baseVibe.secondary;
+      const mission = result.soundMission || baseVibe.mission;
+      const reasons = Array.isArray(result.reasons) && result.reasons.length > 0 ? result.reasons : baseVibe.reasons;
+      const dna = adjustDna(baseVibe.dna, result, surveyData);
+      const colorProfile = applyDynamicTheme(vibeName, result, surveyData);
+
+      setText("predictedVibe", vibeName);
+      setText("personaName", baseVibe.persona);
+      setText("personaDescription", baseVibe.description);
+      setText("matchScore", `${mainScore}%`);
+      setText("moodColor", colorProfile.color);
+      setText("mainVibeCard", vibeName);
+      setText("secondaryVibeCard", secondary);
+      setText("missionCard", mission);
+      setText("momentCard", baseVibe.moment);
+      setText("vibeLabel", `• ${vibeName}`);
+      setText("ritualText", baseVibe.ritual);
+      setText("bestTime", baseVibe.bestTime);
+      setText("aesthetic", baseVibe.aesthetic);
+      setText("feeling", baseVibe.feeling);
+
+      setText("stressCard", `${result.stressLevel ?? surveyData.stress ?? 50}%`);
+      setText("energyCard", `${result.energyLevel ?? surveyData.energy ?? 70}%`);
+      setText("lyricsCard", labelize(result.lyrics || surveyData.lyrics || "soft_vocals"));
+      setText("discoveryCard", labelize(result.discovery || surveyData.discovery || "balanced"));
+
+      setText("track1Title", baseVibe.tracks[0][0]);
+      setText("track1Artist", baseVibe.tracks[0][1]);
+      setText("track2Title", baseVibe.tracks[1][0]);
+      setText("track2Artist", baseVibe.tracks[1][1]);
+      setText("track3Title", baseVibe.tracks[2][0]);
+      setText("track3Artist", baseVibe.tracks[2][1]);
+
+      renderBarList("dnaList", dna);
+      renderMatchList(topVibes);
+      renderReasons(reasons);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const result = readResultFromPageData();
+      renderResult(result);
+
+      const listenBtn = document.getElementById("listenBtn");
+      if (listenBtn) {
+        listenBtn.addEventListener("click", () => {
+          document.getElementById("tracksSection")?.scrollIntoView({ behavior: "smooth" });
+        });
+      }
+
+      const shareBtn = document.getElementById("shareBtn");
+      if (shareBtn) {
+        shareBtn.addEventListener("click", async () => {
+          const vibe = document.getElementById("predictedVibe")?.textContent || "Dream Pop";
+          const persona = document.getElementById("personaName")?.textContent || "My PinkMuse Persona";
+          const text = `My PinkMuse result is ${persona} — ${vibe}.`;
+
+          try {
+            await navigator.clipboard.writeText(text);
+            shareBtn.innerHTML = `<span class="material-symbols-outlined">done</span> Copied!`;
+            setTimeout(() => {
+              shareBtn.innerHTML = `<span class="material-symbols-outlined">ios_share</span> Share Result`;
+            }, 1600);
+          } catch {
+            alert(text);
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,501 @@
+﻿User_ID,Age,Listening_hours_per_day,Listening_platform,Platform_code,Mood,Mood_code,Activity,Activity_code,Energy_preference,Energy_code,Favorite_genre,Genre_code
+U001,34,5.0,Spotify,1,Relaxed,0,Relaxing,2,High,2,Rock,1
+U002,20,4.4,YouTube,2,Happy,1,Gym,1,Medium,1,EDM,2
+U003,31,2.8,Spotify,1,Energetic,3,Gym,1,Low,0,Rock,1
+U004,25,4.4,Spotify,1,Energetic,3,Hanging out,3,High,2,EDM,2
+U005,20,3.8,Spotify,1,Relaxed,0,Hanging out,3,Low,0,Pop,0
+U006,18,2.8,Radio,0,Happy,1,Hanging out,3,Low,0,Pop,0
+U007,20,2.9,Spotify,1,Happy,1,Hanging out,3,Low,0,Rock,1
+U008,18,4.7,Spotify,1,Energetic,3,Studying,0,High,2,EDM,2
+U009,26,2.6,Radio,0,Sad,2,Commuting,4,Medium,1,Rock,1
+U010,29,7.5,Spotify,1,Relaxed,0,Commuting,4,High,2,EDM,2
+U011,19,2.3,Radio,0,Happy,1,Studying,0,Medium,1,Pop,0
+U012,16,3.5,Spotify,1,Focused,4,Relaxing,2,Medium,1,Pop,0
+U013,27,1.8,Radio,0,Sad,2,Studying,0,Low,0,Rock,1
+U014,23,3.8,YouTube,2,Focused,4,Gym,1,Medium,1,EDM,2
+U015,28,1.4,Spotify,1,Sad,2,Commuting,4,High,2,Rock,1
+U016,24,3.7,YouTube,2,Happy,1,Commuting,4,Medium,1,Pop,0
+U017,19,2.5,Radio,0,Relaxed,0,Relaxing,2,Low,0,Pop,0
+U018,25,2.9,YouTube,2,Energetic,3,Studying,0,High,2,Rock,1
+U019,27,3.4,Radio,0,Happy,1,Hanging out,3,High,2,EDM,2
+U020,20,5.3,YouTube,2,Focused,4,Gym,1,Medium,1,Rock,1
+U021,18,3.7,Spotify,1,Energetic,3,Studying,0,High,2,EDM,2
+U022,17,1.9,Radio,0,Happy,1,Hanging out,3,Medium,1,Pop,0
+U023,19,2.4,YouTube,2,Happy,1,Hanging out,3,High,2,Pop,0
+U024,31,2.6,Spotify,1,Relaxed,0,Hanging out,3,Low,0,Pop,0
+U025,16,4.6,YouTube,2,Energetic,3,Relaxing,2,High,2,EDM,2
+U026,18,3.0,Radio,0,Relaxed,0,Hanging out,3,Medium,1,Pop,0
+U027,19,2.9,Radio,0,Focused,4,Gym,1,Medium,1,Rock,1
+U028,16,6.6,YouTube,2,Energetic,3,Hanging out,3,Medium,1,EDM,2
+U029,17,1.5,Spotify,1,Relaxed,0,Gym,1,High,2,Rock,1
+U030,28,2.0,Spotify,1,Relaxed,0,Relaxing,2,High,2,EDM,2
+U031,23,1.7,Radio,0,Energetic,3,Relaxing,2,High,2,Rock,1
+U032,26,2.8,YouTube,2,Relaxed,0,Commuting,4,High,2,Pop,0
+U033,23,4.4,Spotify,1,Relaxed,0,Hanging out,3,Low,0,EDM,2
+U034,19,2.8,Spotify,1,Sad,2,Hanging out,3,Medium,1,Rock,1
+U035,19,2.9,YouTube,2,Sad,2,Hanging out,3,Low,0,Pop,0
+U036,20,4.4,Spotify,1,Energetic,3,Commuting,4,Low,0,EDM,2
+U037,26,4.3,Radio,0,Sad,2,Commuting,4,Medium,1,Rock,1
+U038,25,4.4,Spotify,1,Relaxed,0,Relaxing,2,Low,0,Pop,0
+U039,17,2.8,YouTube,2,Happy,1,Relaxing,2,Medium,1,Pop,0
+U040,25,3.5,YouTube,2,Focused,4,Hanging out,3,Low,0,EDM,2
+U041,23,7.0,YouTube,2,Energetic,3,Studying,0,High,2,EDM,2
+U042,23,4.6,YouTube,2,Sad,2,Hanging out,3,High,2,EDM,2
+U043,18,0.5,YouTube,2,Relaxed,0,Gym,1,Medium,1,Pop,0
+U044,27,2.0,Spotify,1,Happy,1,Hanging out,3,Medium,1,Pop,0
+U045,24,4.5,Spotify,1,Energetic,3,Gym,1,Low,0,Pop,0
+U046,16,1.1,YouTube,2,Happy,1,Studying,0,Low,0,Pop,0
+U047,26,3.2,Spotify,1,Energetic,3,Commuting,4,High,2,EDM,2
+U048,18,3.2,YouTube,2,Happy,1,Gym,1,Medium,1,Rock,1
+U049,24,1.4,Radio,0,Relaxed,0,Gym,1,High,2,Rock,1
+U050,21,5.2,Spotify,1,Energetic,3,Relaxing,2,High,2,EDM,2
+U051,18,2.0,Spotify,1,Relaxed,0,Relaxing,2,High,2,Pop,0
+U052,29,3.1,YouTube,2,Focused,4,Hanging out,3,High,2,Rock,1
+U053,15,4.5,Spotify,1,Energetic,3,Gym,1,Low,0,Pop,0
+U054,20,3.4,YouTube,2,Energetic,3,Studying,0,High,2,EDM,2
+U055,18,2.4,YouTube,2,Relaxed,0,Studying,0,Medium,1,EDM,2
+U056,21,3.3,Spotify,1,Happy,1,Relaxing,2,Medium,1,Pop,0
+U057,15,3.8,Spotify,1,Relaxed,0,Studying,0,High,2,Pop,0
+U058,24,3.4,Radio,0,Focused,4,Studying,0,Medium,1,Rock,1
+U059,25,4.7,YouTube,2,Energetic,3,Gym,1,Medium,1,EDM,2
+U060,23,2.9,Spotify,1,Energetic,3,Relaxing,2,Medium,1,Pop,0
+U061,15,3.7,Spotify,1,Energetic,3,Relaxing,2,Low,0,EDM,2
+U062,23,3.5,Radio,0,Sad,2,Studying,0,Low,0,EDM,2
+U063,22,4.7,YouTube,2,Happy,1,Gym,1,High,2,EDM,2
+U064,40,3.5,Radio,0,Energetic,3,Gym,1,High,2,Rock,1
+U065,16,4.4,YouTube,2,Energetic,3,Hanging out,3,High,2,EDM,2
+U066,33,2.8,Radio,0,Energetic,3,Commuting,4,Medium,1,Rock,1
+U067,18,3.1,Spotify,1,Relaxed,0,Relaxing,2,Low,0,Pop,0
+U068,26,2.0,Spotify,1,Relaxed,0,Relaxing,2,High,2,Rock,1
+U069,19,2.9,YouTube,2,Energetic,3,Gym,1,High,2,EDM,2
+U070,34,2.4,YouTube,2,Energetic,3,Studying,0,Medium,1,Rock,1
+U071,16,2.2,Spotify,1,Happy,1,Relaxing,2,Low,0,Pop,0
+U072,19,1.8,Spotify,1,Relaxed,0,Gym,1,Medium,1,Pop,0
+U073,25,1.0,Radio,0,Sad,2,Hanging out,3,High,2,Rock,1
+U074,20,2.6,Spotify,1,Relaxed,0,Relaxing,2,Medium,1,Pop,0
+U075,18,3.4,Spotify,1,Relaxed,0,Relaxing,2,Medium,1,Pop,0
+U076,30,1.5,Radio,0,Sad,2,Commuting,4,High,2,Rock,1
+U077,23,2.4,YouTube,2,Relaxed,0,Relaxing,2,Low,0,Pop,0
+U078,20,4.6,YouTube,2,Happy,1,Commuting,4,Medium,1,EDM,2
+U079,33,1.3,Radio,0,Focused,4,Studying,0,High,2,Rock,1
+U080,17,4.0,Spotify,1,Relaxed,0,Gym,1,Medium,1,Pop,0
+U081,24,2.7,Spotify,1,Happy,1,Hanging out,3,Low,0,Pop,0
+U082,16,5.5,YouTube,2,Energetic,3,Hanging out,3,High,2,EDM,2
+U083,26,5.2,YouTube,2,Energetic,3,Hanging out,3,Low,0,EDM,2
+U084,15,2.7,Radio,0,Happy,1,Hanging out,3,High,2,Pop,0
+U085,29,1.6,YouTube,2,Focused,4,Studying,0,Medium,1,Rock,1
+U086,37,1.3,Spotify,1,Energetic,3,Studying,0,Low,0,Rock,1
+U087,25,3.2,Spotify,1,Relaxed,0,Studying,0,Medium,1,Pop,0
+U088,21,5.1,YouTube,2,Energetic,3,Gym,1,High,2,EDM,2
+U089,15,1.7,Spotify,1,Energetic,3,Gym,1,Medium,1,EDM,2
+U090,24,5.3,YouTube,2,Happy,1,Gym,1,High,2,EDM,2
+U091,24,3.6,Spotify,1,Happy,1,Gym,1,High,2,EDM,2
+U092,15,5.3,YouTube,2,Sad,2,Commuting,4,High,2,EDM,2
+U093,34,3.8,YouTube,2,Happy,1,Studying,0,Medium,1,Rock,1
+U094,21,0.5,YouTube,2,Energetic,3,Gym,1,Medium,1,EDM,2
+U095,21,3.3,Radio,0,Relaxed,0,Gym,1,High,2,Rock,1
+U096,24,1.3,YouTube,2,Happy,1,Hanging out,3,Medium,1,Pop,0
+U097,16,2.4,Spotify,1,Energetic,3,Commuting,4,Low,0,Pop,0
+U098,19,4.3,YouTube,2,Energetic,3,Hanging out,3,High,2,EDM,2
+U099,20,2.2,YouTube,2,Sad,2,Commuting,4,High,2,EDM,2
+U100,15,4.5,YouTube,2,Relaxed,0,Gym,1,Medium,1,EDM,2
+U101,19,5.8,Radio,0,Happy,1,Hanging out,3,High,2,EDM,2
+U102,21,3.0,Radio,0,Sad,2,Relaxing,2,Medium,1,Rock,1
+U103,17,2.4,Spotify,1,Focused,4,Studying,0,Medium,1,Pop,0
+U104,17,5.0,YouTube,2,Happy,1,Studying,0,High,2,EDM,2
+U105,27,2.1,Radio,0,Focused,4,Studying,0,Low,0,Rock,1
+U106,23,4.8,YouTube,2,Energetic,3,Commuting,4,Medium,1,EDM,2
+U107,20,3.0,YouTube,2,Relaxed,0,Hanging out,3,Low,0,Pop,0
+U108,19,5.1,Radio,0,Relaxed,0,Commuting,4,High,2,EDM,2
+U109,26,1.4,Radio,0,Happy,1,Gym,1,Medium,1,Rock,1
+U110,19,7.7,Spotify,1,Focused,4,Hanging out,3,Medium,1,EDM,2
+U111,32,4.2,Spotify,1,Focused,4,Studying,0,Medium,1,Rock,1
+U112,16,1.6,YouTube,2,Energetic,3,Relaxing,2,Medium,1,Rock,1
+U113,22,3.5,YouTube,2,Focused,4,Hanging out,3,High,2,EDM,2
+U114,21,2.8,YouTube,2,Energetic,3,Hanging out,3,High,2,EDM,2
+U115,34,4.7,Spotify,1,Relaxed,0,Relaxing,2,Low,0,Pop,0
+U116,26,3.9,Spotify,1,Relaxed,0,Hanging out,3,Medium,1,Pop,0
+U117,27,2.0,Radio,0,Energetic,3,Gym,1,Medium,1,Rock,1
+U118,23,2.9,Spotify,1,Happy,1,Studying,0,Low,0,Rock,1
+U119,23,2.0,Spotify,1,Energetic,3,Hanging out,3,Medium,1,Rock,1
+U120,21,1.9,Radio,0,Energetic,3,Relaxing,2,Medium,1,Pop,0
+U121,28,2.5,Spotify,1,Happy,1,Gym,1,Medium,1,Pop,0
+U122,26,3.4,Spotify,1,Happy,1,Commuting,4,Medium,1,Rock,1
+U123,30,3.2,Radio,0,Energetic,3,Commuting,4,Medium,1,Rock,1
+U124,33,3.5,YouTube,2,Sad,2,Studying,0,High,2,EDM,2
+U125,21,4.2,YouTube,2,Happy,1,Studying,0,Medium,1,Rock,1
+U126,19,4.0,Spotify,1,Happy,1,Hanging out,3,Medium,1,Pop,0
+U127,28,2.3,YouTube,2,Relaxed,0,Commuting,4,Medium,1,Rock,1
+U128,20,4.5,YouTube,2,Happy,1,Hanging out,3,Medium,1,EDM,2
+U129,20,3.5,Spotify,1,Relaxed,0,Hanging out,3,Low,0,Pop,0
+U130,21,4.8,YouTube,2,Sad,2,Hanging out,3,High,2,EDM,2
+U131,23,4.6,YouTube,2,Happy,1,Gym,1,Medium,1,EDM,2
+U132,24,1.8,Spotify,1,Relaxed,0,Commuting,4,High,2,Pop,0
+U133,20,3.1,Spotify,1,Energetic,3,Commuting,4,Low,0,EDM,2
+U134,27,1.9,YouTube,2,Relaxed,0,Commuting,4,Medium,1,Pop,0
+U135,22,2.9,Spotify,1,Happy,1,Gym,1,Medium,1,Rock,1
+U136,38,1.8,YouTube,2,Relaxed,0,Gym,1,High,2,Rock,1
+U137,24,3.9,Spotify,1,Energetic,3,Hanging out,3,High,2,EDM,2
+U138,20,5.3,Spotify,1,Energetic,3,Commuting,4,High,2,EDM,2
+U139,29,2.5,Radio,0,Energetic,3,Relaxing,2,Medium,1,Pop,0
+U140,33,1.8,Radio,0,Sad,2,Studying,0,High,2,Rock,1
+U141,26,0.5,Radio,0,Relaxed,0,Studying,0,Medium,1,Rock,1
+U142,18,2.3,YouTube,2,Happy,1,Studying,0,Low,0,Pop,0
+U143,28,2.7,Radio,0,Focused,4,Commuting,4,Medium,1,Rock,1
+U144,20,3.2,YouTube,2,Relaxed,0,Studying,0,High,2,Pop,0
+U145,28,2.8,YouTube,2,Sad,2,Studying,0,High,2,Pop,0
+U146,30,1.4,Spotify,1,Happy,1,Relaxing,2,Medium,1,Pop,0
+U147,23,5.2,YouTube,2,Energetic,3,Gym,1,Medium,1,EDM,2
+U148,22,3.1,Spotify,1,Happy,1,Studying,0,Low,0,Rock,1
+U149,29,4.5,Spotify,1,Relaxed,0,Commuting,4,Low,0,Pop,0
+U150,20,5.0,Spotify,1,Focused,4,Commuting,4,Medium,1,EDM,2
+U151,24,5.0,Spotify,1,Happy,1,Hanging out,3,High,2,EDM,2
+U152,22,4.4,Spotify,1,Energetic,3,Hanging out,3,Medium,1,EDM,2
+U153,25,2.2,YouTube,2,Sad,2,Hanging out,3,Medium,1,Rock,1
+U154,26,2.1,Radio,0,Sad,2,Commuting,4,Medium,1,Pop,0
+U155,20,3.8,Radio,0,Happy,1,Studying,0,High,2,Pop,0
+U156,26,3.8,YouTube,2,Relaxed,0,Gym,1,Medium,1,Pop,0
+U157,22,6.3,YouTube,2,Energetic,3,Hanging out,3,Low,0,EDM,2
+U158,20,2.5,Spotify,1,Focused,4,Hanging out,3,Medium,1,Pop,0
+U159,19,3.0,Spotify,1,Relaxed,0,Hanging out,3,High,2,Pop,0
+U160,28,2.9,Spotify,1,Energetic,3,Hanging out,3,High,2,Pop,0
+U161,20,3.6,Spotify,1,Energetic,3,Commuting,4,Low,0,Rock,1
+U162,19,2.3,Spotify,1,Energetic,3,Hanging out,3,Medium,1,Pop,0
+U163,23,1.5,Radio,0,Sad,2,Studying,0,High,2,Rock,1
+U164,21,7.0,YouTube,2,Relaxed,0,Hanging out,3,High,2,EDM,2
+U165,20,4.0,Spotify,1,Happy,1,Studying,0,High,2,EDM,2
+U166,23,0.9,Radio,0,Energetic,3,Gym,1,High,2,Rock,1
+U167,32,5.8,YouTube,2,Sad,2,Commuting,4,Medium,1,Rock,1
+U168,28,3.1,Spotify,1,Energetic,3,Relaxing,2,Low,0,Pop,0
+U169,23,0.9,YouTube,2,Happy,1,Relaxing,2,High,2,Pop,0
+U170,28,3.7,YouTube,2,Relaxed,0,Commuting,4,Medium,1,Pop,0
+U171,19,1.9,Spotify,1,Energetic,3,Hanging out,3,High,2,EDM,2
+U172,26,3.6,Radio,0,Sad,2,Gym,1,Medium,1,Rock,1
+U173,15,0.5,Spotify,1,Happy,1,Relaxing,2,Low,0,Pop,0
+U174,30,1.8,Spotify,1,Happy,1,Relaxing,2,Medium,1,Pop,0
+U175,17,4.4,Spotify,1,Relaxed,0,Relaxing,2,Medium,1,Pop,0
+U176,25,1.3,YouTube,2,Happy,1,Studying,0,High,2,EDM,2
+U177,15,3.0,Spotify,1,Happy,1,Hanging out,3,Medium,1,Pop,0
+U178,29,3.3,Radio,0,Relaxed,0,Gym,1,High,2,Rock,1
+U179,15,2.9,Spotify,1,Sad,2,Studying,0,Medium,1,Rock,1
+U180,31,2.1,YouTube,2,Energetic,3,Commuting,4,Medium,1,Pop,0
+U181,18,3.4,Radio,0,Relaxed,0,Relaxing,2,Medium,1,Pop,0
+U182,24,2.5,YouTube,2,Relaxed,0,Studying,0,Low,0,Pop,0
+U183,21,4.2,Spotify,1,Energetic,3,Gym,1,High,2,EDM,2
+U184,15,6.8,YouTube,2,Energetic,3,Gym,1,High,2,Pop,0
+U185,23,4.3,YouTube,2,Relaxed,0,Relaxing,2,Medium,1,Pop,0
+U186,26,4.1,Radio,0,Relaxed,0,Relaxing,2,Medium,1,Pop,0
+U187,21,4.4,YouTube,2,Energetic,3,Gym,1,High,2,EDM,2
+U188,28,2.1,Spotify,1,Relaxed,0,Relaxing,2,Low,0,Pop,0
+U189,32,2.3,YouTube,2,Sad,2,Commuting,4,High,2,Rock,1
+U190,17,1.1,YouTube,2,Happy,1,Relaxing,2,Medium,1,Pop,0
+U191,16,3.6,Spotify,1,Energetic,3,Hanging out,3,Medium,1,Pop,0
+U192,34,3.0,YouTube,2,Sad,2,Gym,1,Medium,1,Rock,1
+U193,22,2.5,Spotify,1,Relaxed,0,Gym,1,Medium,1,Pop,0
+U194,24,2.9,YouTube,2,Happy,1,Relaxing,2,Medium,1,Pop,0
+U195,19,2.8,Spotify,1,Energetic,3,Gym,1,High,2,EDM,2
+U196,17,5.3,Spotify,1,Energetic,3,Gym,1,High,2,EDM,2
+U197,17,5.0,Spotify,1,Energetic,3,Gym,1,High,2,EDM,2
+U198,26,1.7,Spotify,1,Relaxed,0,Hanging out,3,High,2,Pop,0
+U199,24,3.9,Spotify,1,Relaxed,0,Studying,0,Low,0,Pop,0
+U200,28,3.3,YouTube,2,Sad,2,Studying,0,High,2,Rock,1
+U201,26,4.9,Spotify,1,Happy,1,Hanging out,3,Low,0,Pop,0
+U202,21,1.8,Spotify,1,Happy,1,Gym,1,Low,0,Pop,0
+U203,20,2.7,Spotify,1,Relaxed,0,Relaxing,2,Medium,1,Pop,0
+U204,23,2.3,Radio,0,Energetic,3,Commuting,4,Medium,1,Rock,1
+U205,29,0.7,Spotify,1,Focused,4,Commuting,4,High,2,Rock,1
+U206,19,1.3,YouTube,2,Relaxed,0,Gym,1,Low,0,Pop,0
+U207,17,4.6,Spotify,1,Energetic,3,Hanging out,3,High,2,EDM,2
+U208,30,3.4,Radio,0,Focused,4,Commuting,4,Medium,1,Rock,1
+U209,21,3.3,YouTube,2,Happy,1,Hanging out,3,Low,0,Pop,0
+U210,21,4.3,YouTube,2,Happy,1,Commuting,4,High,2,EDM,2
+U211,23,3.3,YouTube,2,Energetic,3,Relaxing,2,High,2,Rock,1
+U212,26,4.0,Radio,0,Happy,1,Hanging out,3,Medium,1,Rock,1
+U213,17,2.0,YouTube,2,Happy,1,Relaxing,2,Low,0,Pop,0
+U214,27,3.5,YouTube,2,Happy,1,Hanging out,3,Low,0,Pop,0
+U215,15,2.8,YouTube,2,Happy,1,Gym,1,Medium,1,EDM,2
+U216,24,4.2,Spotify,1,Relaxed,0,Hanging out,3,Medium,1,Pop,0
+U217,22,4.3,Spotify,1,Relaxed,0,Gym,1,High,2,EDM,2
+U218,33,1.8,Radio,0,Focused,4,Gym,1,Medium,1,Rock,1
+U219,16,6.7,Spotify,1,Focused,4,Commuting,4,Medium,1,EDM,2
+U220,20,6.2,Spotify,1,Sad,2,Hanging out,3,Medium,1,Pop,0
+U221,25,3.3,Spotify,1,Happy,1,Hanging out,3,Low,0,Pop,0
+U222,21,4.2,Spotify,1,Relaxed,0,Hanging out,3,Medium,1,Pop,0
+U223,21,6.3,Radio,0,Energetic,3,Gym,1,Medium,1,EDM,2
+U224,17,3.4,Spotify,1,Energetic,3,Studying,0,Medium,1,Pop,0
+U225,21,4.9,Spotify,1,Relaxed,0,Gym,1,High,2,EDM,2
+U226,30,2.2,Spotify,1,Focused,4,Hanging out,3,High,2,Rock,1
+U227,21,5.6,Radio,0,Focused,4,Relaxing,2,High,2,Rock,1
+U228,27,4.2,Radio,0,Energetic,3,Gym,1,High,2,EDM,2
+U229,18,4.0,Radio,0,Happy,1,Hanging out,3,Medium,1,Pop,0
+U230,28,6.0,Radio,0,Relaxed,0,Gym,1,High,2,EDM,2
+U231,22,4.4,Radio,0,Energetic,3,Relaxing,2,High,2,Rock,1
+U232,18,3.1,YouTube,2,Energetic,3,Relaxing,2,Medium,1,Rock,1
+U233,16,4.7,Spotify,1,Energetic,3,Hanging out,3,High,2,EDM,2
+U234,25,3.4,YouTube,2,Energetic,3,Hanging out,3,Medium,1,EDM,2
+U235,27,0.8,Radio,0,Relaxed,0,Hanging out,3,High,2,Rock,1
+U236,21,1.5,Spotify,1,Relaxed,0,Hanging out,3,Medium,1,Pop,0
+U237,19,3.5,YouTube,2,Energetic,3,Studying,0,Medium,1,Pop,0
+U238,30,2.2,YouTube,2,Focused,4,Commuting,4,Medium,1,Rock,1
+U239,15,3.8,YouTube,2,Happy,1,Relaxing,2,Medium,1,Pop,0
+U240,28,5.4,YouTube,2,Sad,2,Commuting,4,Medium,1,EDM,2
+U241,20,4.6,Radio,0,Relaxed,0,Hanging out,3,High,2,EDM,2
+U242,23,4.8,Spotify,1,Happy,1,Relaxing,2,Medium,1,Pop,0
+U243,25,3.3,Spotify,1,Focused,4,Relaxing,2,Medium,1,Rock,1
+U244,16,3.1,Spotify,1,Relaxed,0,Hanging out,3,Medium,1,Pop,0
+U245,18,3.2,Spotify,1,Happy,1,Relaxing,2,High,2,Pop,0
+U246,30,5.5,YouTube,2,Relaxed,0,Commuting,4,Medium,1,Pop,0
+U247,26,1.7,Spotify,1,Relaxed,0,Commuting,4,High,2,Rock,1
+U248,19,5.2,YouTube,2,Sad,2,Studying,0,High,2,EDM,2
+U249,21,3.8,Spotify,1,Happy,1,Hanging out,3,High,2,Pop,0
+U250,15,4.7,Spotify,1,Sad,2,Commuting,4,High,2,EDM,2
+U251,24,4.9,Radio,0,Energetic,3,Studying,0,High,2,Rock,1
+U252,24,4.6,Radio,0,Energetic,3,Commuting,4,High,2,EDM,2
+U253,20,3.4,YouTube,2,Focused,4,Commuting,4,Medium,1,Pop,0
+U254,27,0.5,Spotify,1,Happy,1,Commuting,4,Medium,1,Pop,0
+U255,25,4.9,Spotify,1,Focused,4,Relaxing,2,Medium,1,Pop,0
+U256,21,2.2,Spotify,1,Happy,1,Gym,1,Medium,1,Pop,0
+U257,28,5.1,YouTube,2,Energetic,3,Studying,0,High,2,EDM,2
+U258,18,6.8,Spotify,1,Energetic,3,Gym,1,High,2,EDM,2
+U259,27,5.4,YouTube,2,Happy,1,Gym,1,Medium,1,EDM,2
+U260,19,3.0,Spotify,1,Happy,1,Relaxing,2,High,2,Pop,0
+U261,15,2.0,YouTube,2,Happy,1,Hanging out,3,Low,0,Pop,0
+U262,17,7.2,YouTube,2,Focused,4,Commuting,4,High,2,EDM,2
+U263,21,2.7,Radio,0,Relaxed,0,Commuting,4,Medium,1,Pop,0
+U264,19,4.2,Spotify,1,Energetic,3,Studying,0,Low,0,EDM,2
+U265,28,3.6,YouTube,2,Happy,1,Relaxing,2,Medium,1,Pop,0
+U266,19,2.1,Spotify,1,Energetic,3,Studying,0,Low,0,Pop,0
+U267,18,3.6,YouTube,2,Sad,2,Hanging out,3,Medium,1,Pop,0
+U268,24,3.7,YouTube,2,Energetic,3,Hanging out,3,High,2,EDM,2
+U269,22,5.9,YouTube,2,Energetic,3,Gym,1,Medium,1,EDM,2
+U270,16,4.8,Spotify,1,Sad,2,Hanging out,3,High,2,EDM,2
+U271,23,2.2,Spotify,1,Sad,2,Studying,0,Medium,1,Pop,0
+U272,24,3.7,YouTube,2,Relaxed,0,Studying,0,Low,0,Rock,1
+U273,27,5.4,Spotify,1,Happy,1,Commuting,4,Medium,1,Pop,0
+U274,17,3.2,YouTube,2,Relaxed,0,Hanging out,3,High,2,Pop,0
+U275,18,3.0,Spotify,1,Energetic,3,Gym,1,Medium,1,Rock,1
+U276,15,4.5,Spotify,1,Happy,1,Relaxing,2,High,2,EDM,2
+U277,22,3.6,Spotify,1,Happy,1,Gym,1,Medium,1,Rock,1
+U278,15,1.8,Radio,0,Happy,1,Relaxing,2,Medium,1,Pop,0
+U279,19,2.6,YouTube,2,Energetic,3,Hanging out,3,Medium,1,Rock,1
+U280,20,3.3,Radio,0,Energetic,3,Relaxing,2,Low,0,Pop,0
+U281,16,3.9,Spotify,1,Relaxed,0,Studying,0,High,2,Pop,0
+U282,21,2.2,Spotify,1,Happy,1,Studying,0,Low,0,Pop,0
+U283,16,3.3,Spotify,1,Sad,2,Gym,1,High,2,Rock,1
+U284,29,2.6,Spotify,1,Happy,1,Commuting,4,Low,0,Pop,0
+U285,28,1.9,YouTube,2,Focused,4,Commuting,4,Medium,1,Rock,1
+U286,23,4.2,YouTube,2,Energetic,3,Gym,1,High,2,EDM,2
+U287,15,3.5,Spotify,1,Focused,4,Hanging out,3,High,2,Pop,0
+U288,30,3.2,Spotify,1,Sad,2,Relaxing,2,Low,0,Rock,1
+U289,19,3.6,Spotify,1,Happy,1,Commuting,4,High,2,EDM,2
+U290,27,2.0,YouTube,2,Focused,4,Hanging out,3,Medium,1,Rock,1
+U291,29,3.9,Radio,0,Energetic,3,Commuting,4,Medium,1,Rock,1
+U292,25,3.8,YouTube,2,Energetic,3,Hanging out,3,Medium,1,EDM,2
+U293,16,2.0,YouTube,2,Energetic,3,Hanging out,3,Medium,1,Pop,0
+U294,29,4.8,Spotify,1,Energetic,3,Hanging out,3,High,2,Rock,1
+U295,20,3.6,Spotify,1,Focused,4,Hanging out,3,Low,0,Pop,0
+U296,34,2.3,YouTube,2,Relaxed,0,Gym,1,Medium,1,Rock,1
+U297,15,4.7,Spotify,1,Happy,1,Relaxing,2,Low,0,Pop,0
+U298,15,4.9,YouTube,2,Energetic,3,Gym,1,High,2,EDM,2
+U299,33,3.1,Radio,0,Happy,1,Studying,0,Medium,1,Rock,1
+U300,24,2.5,Spotify,1,Focused,4,Studying,0,Medium,1,Pop,0
+U301,27,3.9,Radio,0,Relaxed,0,Gym,1,Medium,1,Rock,1
+U302,23,5.3,Spotify,1,Sad,2,Commuting,4,High,2,EDM,2
+U303,21,0.8,Radio,0,Energetic,3,Studying,0,Medium,1,Rock,1
+U304,21,4.7,Spotify,1,Relaxed,0,Hanging out,3,High,2,Pop,0
+U305,20,4.2,YouTube,2,Happy,1,Relaxing,2,High,2,EDM,2
+U306,21,4.3,Spotify,1,Energetic,3,Studying,0,High,2,EDM,2
+U307,16,1.9,Radio,0,Focused,4,Hanging out,3,Medium,1,Rock,1
+U308,18,6.1,Spotify,1,Focused,4,Relaxing,2,Low,0,EDM,2
+U309,21,3.6,Spotify,1,Happy,1,Relaxing,2,Medium,1,Pop,0
+U310,22,3.4,Spotify,1,Energetic,3,Hanging out,3,Medium,1,Pop,0
+U311,20,1.9,YouTube,2,Energetic,3,Hanging out,3,High,2,EDM,2
+U312,23,3.1,Spotify,1,Happy,1,Relaxing,2,High,2,EDM,2
+U313,17,3.7,Spotify,1,Sad,2,Hanging out,3,Medium,1,Rock,1
+U314,17,3.1,YouTube,2,Energetic,3,Hanging out,3,Medium,1,Pop,0
+U315,25,4.6,Spotify,1,Focused,4,Relaxing,2,High,2,Pop,0
+U316,20,3.0,YouTube,2,Happy,1,Relaxing,2,Medium,1,Pop,0
+U317,34,3.4,Radio,0,Happy,1,Gym,1,Low,0,Pop,0
+U318,29,2.3,Spotify,1,Energetic,3,Hanging out,3,Low,0,Rock,1
+U319,25,1.6,Spotify,1,Happy,1,Commuting,4,Medium,1,Pop,0
+U320,24,5.1,YouTube,2,Energetic,3,Gym,1,Medium,1,EDM,2
+U321,32,4.0,Radio,0,Energetic,3,Commuting,4,Medium,1,Rock,1
+U322,15,6.7,Spotify,1,Energetic,3,Gym,1,Medium,1,EDM,2
+U323,28,2.8,Spotify,1,Happy,1,Relaxing,2,High,2,Pop,0
+U324,25,5.1,Spotify,1,Happy,1,Relaxing,2,Low,0,Pop,0
+U325,21,2.4,Spotify,1,Happy,1,Relaxing,2,Low,0,Pop,0
+U326,22,7.9,Spotify,1,Energetic,3,Gym,1,Medium,1,EDM,2
+U327,22,4.8,Spotify,1,Focused,4,Studying,0,Medium,1,Pop,0
+U328,15,4.8,Spotify,1,Sad,2,Commuting,4,High,2,Rock,1
+U329,30,2.9,Spotify,1,Happy,1,Relaxing,2,Medium,1,Pop,0
+U330,18,2.8,Spotify,1,Focused,4,Commuting,4,Medium,1,Pop,0
+U331,15,4.4,Radio,0,Focused,4,Commuting,4,High,2,Rock,1
+U332,24,4.2,YouTube,2,Energetic,3,Hanging out,3,Medium,1,EDM,2
+U333,18,2.0,Spotify,1,Relaxed,0,Relaxing,2,Medium,1,Pop,0
+U334,22,7.6,Spotify,1,Sad,2,Gym,1,Low,0,EDM,2
+U335,16,1.6,Radio,0,Relaxed,0,Studying,0,Low,0,Pop,0
+U336,16,4.3,Spotify,1,Energetic,3,Relaxing,2,High,2,EDM,2
+U337,25,1.0,Spotify,1,Focused,4,Gym,1,Medium,1,EDM,2
+U338,27,3.4,YouTube,2,Focused,4,Relaxing,2,Low,0,Pop,0
+U339,24,4.2,Radio,0,Happy,1,Studying,0,High,2,Rock,1
+U340,22,5.2,Spotify,1,Focused,4,Gym,1,High,2,EDM,2
+U341,15,5.0,Spotify,1,Focused,4,Commuting,4,Medium,1,Rock,1
+U342,15,3.9,Radio,0,Happy,1,Relaxing,2,High,2,Rock,1
+U343,19,3.9,YouTube,2,Happy,1,Relaxing,2,High,2,EDM,2
+U344,24,5.9,Spotify,1,Energetic,3,Gym,1,High,2,EDM,2
+U345,17,2.5,YouTube,2,Happy,1,Relaxing,2,Medium,1,Pop,0
+U346,22,2.6,YouTube,2,Happy,1,Hanging out,3,Medium,1,Pop,0
+U347,21,2.8,YouTube,2,Relaxed,0,Hanging out,3,Medium,1,Pop,0
+U348,27,3.4,Spotify,1,Energetic,3,Gym,1,High,2,EDM,2
+U349,22,3.0,Spotify,1,Focused,4,Hanging out,3,Medium,1,EDM,2
+U350,25,3.2,YouTube,2,Sad,2,Commuting,4,Medium,1,Rock,1
+U351,20,2.7,Spotify,1,Energetic,3,Studying,0,Medium,1,Rock,1
+U352,28,2.7,Radio,0,Relaxed,0,Gym,1,Medium,1,Rock,1
+U353,21,3.9,Radio,0,Energetic,3,Hanging out,3,Low,0,Rock,1
+U354,15,3.8,Radio,0,Relaxed,0,Studying,0,Medium,1,Rock,1
+U355,26,4.0,Spotify,1,Focused,4,Relaxing,2,Low,0,Pop,0
+U356,21,1.9,Spotify,1,Happy,1,Commuting,4,Medium,1,Pop,0
+U357,20,4.9,YouTube,2,Energetic,3,Commuting,4,High,2,Rock,1
+U358,25,3.9,YouTube,2,Focused,4,Studying,0,Low,0,Rock,1
+U359,27,4.3,YouTube,2,Energetic,3,Hanging out,3,High,2,EDM,2
+U360,21,3.5,YouTube,2,Energetic,3,Gym,1,High,2,EDM,2
+U361,32,3.4,Radio,0,Energetic,3,Studying,0,High,2,Rock,1
+U362,18,6.0,YouTube,2,Energetic,3,Hanging out,3,High,2,EDM,2
+U363,15,2.5,Spotify,1,Happy,1,Studying,0,Medium,1,Pop,0
+U364,28,3.5,YouTube,2,Happy,1,Studying,0,High,2,Pop,0
+U365,24,5.3,YouTube,2,Focused,4,Studying,0,Medium,1,Pop,0
+U366,18,3.2,Spotify,1,Energetic,3,Commuting,4,Low,0,Pop,0
+U367,18,2.8,Spotify,1,Happy,1,Relaxing,2,Medium,1,Pop,0
+U368,20,2.6,Spotify,1,Energetic,3,Hanging out,3,Medium,1,Pop,0
+U369,16,0.7,Radio,0,Happy,1,Gym,1,Medium,1,Rock,1
+U370,28,3.0,YouTube,2,Happy,1,Relaxing,2,Medium,1,EDM,2
+U371,23,4.5,Spotify,1,Sad,2,Gym,1,Medium,1,EDM,2
+U372,23,5.4,Spotify,1,Happy,1,Commuting,4,Medium,1,EDM,2
+U373,26,1.0,Spotify,1,Sad,2,Gym,1,Medium,1,Rock,1
+U374,19,4.2,Radio,0,Energetic,3,Studying,0,High,2,EDM,2
+U375,21,3.4,Spotify,1,Energetic,3,Hanging out,3,High,2,EDM,2
+U376,20,2.5,Spotify,1,Happy,1,Studying,0,Low,0,Pop,0
+U377,21,5.0,YouTube,2,Sad,2,Gym,1,High,2,EDM,2
+U378,23,4.8,YouTube,2,Energetic,3,Commuting,4,High,2,Rock,1
+U379,37,1.2,Radio,0,Sad,2,Studying,0,High,2,Rock,1
+U380,17,5.5,YouTube,2,Relaxed,0,Hanging out,3,High,2,EDM,2
+U381,28,2.9,YouTube,2,Focused,4,Gym,1,Medium,1,Rock,1
+U382,24,5.0,YouTube,2,Focused,4,Hanging out,3,High,2,EDM,2
+U383,25,6.3,YouTube,2,Energetic,3,Hanging out,3,High,2,EDM,2
+U384,21,4.8,YouTube,2,Energetic,3,Gym,1,High,2,EDM,2
+U385,25,2.6,Spotify,1,Focused,4,Gym,1,Medium,1,Rock,1
+U386,22,2.6,YouTube,2,Relaxed,0,Gym,1,Medium,1,EDM,2
+U387,31,3.4,Spotify,1,Focused,4,Studying,0,Medium,1,Rock,1
+U388,23,1.9,YouTube,2,Happy,1,Relaxing,2,Low,0,Pop,0
+U389,23,2.3,YouTube,2,Happy,1,Studying,0,High,2,Pop,0
+U390,29,3.0,Radio,0,Energetic,3,Studying,0,Low,0,Rock,1
+U391,15,5.2,Spotify,1,Energetic,3,Hanging out,3,High,2,EDM,2
+U392,24,3.1,Spotify,1,Happy,1,Hanging out,3,Medium,1,Rock,1
+U393,20,3.4,Spotify,1,Energetic,3,Gym,1,High,2,Rock,1
+U394,24,4.5,Spotify,1,Energetic,3,Hanging out,3,High,2,EDM,2
+U395,18,5.8,Spotify,1,Happy,1,Hanging out,3,High,2,EDM,2
+U396,26,3.9,YouTube,2,Energetic,3,Gym,1,High,2,EDM,2
+U397,24,6.0,YouTube,2,Happy,1,Studying,0,High,2,EDM,2
+U398,26,4.0,YouTube,2,Sad,2,Commuting,4,High,2,Rock,1
+U399,28,6.9,YouTube,2,Sad,2,Hanging out,3,Medium,1,EDM,2
+U400,24,4.8,YouTube,2,Happy,1,Gym,1,Low,0,Pop,0
+U401,28,2.7,YouTube,2,Happy,1,Commuting,4,Medium,1,Pop,0
+U402,18,4.8,YouTube,2,Energetic,3,Commuting,4,Medium,1,EDM,2
+U403,23,5.2,YouTube,2,Relaxed,0,Commuting,4,Medium,1,EDM,2
+U404,35,2.5,YouTube,2,Energetic,3,Relaxing,2,High,2,Rock,1
+U405,18,5.0,Spotify,1,Energetic,3,Commuting,4,High,2,EDM,2
+U406,25,3.7,YouTube,2,Happy,1,Gym,1,Low,0,Rock,1
+U407,16,4.8,YouTube,2,Focused,4,Gym,1,High,2,EDM,2
+U408,32,1.8,Radio,0,Happy,1,Commuting,4,High,2,Rock,1
+U409,38,2.1,YouTube,2,Focused,4,Studying,0,Medium,1,Rock,1
+U410,20,6.6,Spotify,1,Energetic,3,Relaxing,2,High,2,EDM,2
+U411,22,2.9,Spotify,1,Happy,1,Relaxing,2,Medium,1,Pop,0
+U412,24,3.3,Spotify,1,Sad,2,Commuting,4,Medium,1,Rock,1
+U413,15,5.5,Spotify,1,Energetic,3,Hanging out,3,High,2,EDM,2
+U414,18,2.5,Spotify,1,Energetic,3,Commuting,4,High,2,EDM,2
+U415,18,4.0,Spotify,1,Energetic,3,Gym,1,High,2,EDM,2
+U416,23,5.4,YouTube,2,Focused,4,Relaxing,2,High,2,EDM,2
+U417,20,6.8,YouTube,2,Happy,1,Gym,1,Low,0,EDM,2
+U418,34,1.4,Spotify,1,Relaxed,0,Gym,1,Medium,1,Rock,1
+U419,25,5.4,Radio,0,Focused,4,Commuting,4,High,2,Rock,1
+U420,21,3.5,Radio,0,Happy,1,Gym,1,Medium,1,Pop,0
+U421,33,3.8,Radio,0,Energetic,3,Relaxing,2,Medium,1,Rock,1
+U422,20,4.8,Radio,0,Energetic,3,Hanging out,3,Medium,1,Rock,1
+U423,34,5.3,Spotify,1,Sad,2,Studying,0,Low,0,Rock,1
+U424,28,2.0,YouTube,2,Focused,4,Hanging out,3,Medium,1,Rock,1
+U425,16,3.5,Spotify,1,Energetic,3,Hanging out,3,Low,0,Pop,0
+U426,30,2.9,YouTube,2,Relaxed,0,Studying,0,High,2,Rock,1
+U427,34,3.2,Radio,0,Focused,4,Gym,1,Medium,1,Rock,1
+U428,38,3.1,Radio,0,Sad,2,Hanging out,3,Low,0,Rock,1
+U429,23,0.5,Radio,0,Sad,2,Gym,1,Medium,1,Rock,1
+U430,19,6.3,Spotify,1,Relaxed,0,Gym,1,Medium,1,EDM,2
+U431,22,2.3,Spotify,1,Sad,2,Studying,0,High,2,Pop,0
+U432,25,4.1,YouTube,2,Happy,1,Relaxing,2,Medium,1,Pop,0
+U433,27,0.5,YouTube,2,Focused,4,Relaxing,2,Medium,1,Rock,1
+U434,19,5.1,Spotify,1,Energetic,3,Gym,1,Low,0,EDM,2
+U435,18,4.0,YouTube,2,Happy,1,Hanging out,3,High,2,EDM,2
+U436,17,5.4,YouTube,2,Energetic,3,Hanging out,3,High,2,EDM,2
+U437,25,4.6,Spotify,1,Happy,1,Relaxing,2,High,2,Pop,0
+U438,26,2.8,Spotify,1,Focused,4,Hanging out,3,Low,0,Rock,1
+U439,21,4.2,YouTube,2,Focused,4,Gym,1,High,2,EDM,2
+U440,30,3.2,Radio,0,Energetic,3,Gym,1,Low,0,Pop,0
+U441,27,3.6,YouTube,2,Relaxed,0,Studying,0,High,2,Rock,1
+U442,22,3.4,YouTube,2,Happy,1,Commuting,4,High,2,Rock,1
+U443,21,2.3,Spotify,1,Happy,1,Commuting,4,High,2,Pop,0
+U444,25,3.0,YouTube,2,Happy,1,Studying,0,Medium,1,Pop,0
+U445,15,5.2,YouTube,2,Energetic,3,Hanging out,3,High,2,EDM,2
+U446,21,4.5,Spotify,1,Focused,4,Studying,0,Low,0,Pop,0
+U447,25,0.9,YouTube,2,Sad,2,Relaxing,2,Low,0,Rock,1
+U448,21,7.3,YouTube,2,Sad,2,Hanging out,3,Medium,1,EDM,2
+U449,21,5.8,Spotify,1,Energetic,3,Gym,1,Medium,1,EDM,2
+U450,33,0.5,Spotify,1,Energetic,3,Commuting,4,Medium,1,Rock,1
+U451,25,4.6,Spotify,1,Energetic,3,Studying,0,Medium,1,EDM,2
+U452,23,4.8,Spotify,1,Relaxed,0,Relaxing,2,High,2,Rock,1
+U453,20,4.0,YouTube,2,Focused,4,Hanging out,3,Medium,1,Pop,0
+U454,24,1.1,Spotify,1,Happy,1,Relaxing,2,Low,0,Pop,0
+U455,30,2.3,Radio,0,Happy,1,Relaxing,2,Medium,1,Rock,1
+U456,27,4.2,YouTube,2,Relaxed,0,Relaxing,2,High,2,Pop,0
+U457,23,3.0,YouTube,2,Focused,4,Hanging out,3,Medium,1,Pop,0
+U458,23,1.6,Spotify,1,Relaxed,0,Gym,1,High,2,EDM,2
+U459,21,7.8,Spotify,1,Sad,2,Studying,0,High,2,EDM,2
+U460,18,2.6,Spotify,1,Energetic,3,Gym,1,High,2,EDM,2
+U461,19,6.1,YouTube,2,Focused,4,Studying,0,High,2,EDM,2
+U462,22,2.7,Spotify,1,Energetic,3,Commuting,4,High,2,EDM,2
+U463,18,2.6,Spotify,1,Energetic,3,Hanging out,3,Medium,1,Pop,0
+U464,31,4.3,YouTube,2,Happy,1,Relaxing,2,High,2,Rock,1
+U465,26,4.4,YouTube,2,Happy,1,Studying,0,Low,0,Pop,0
+U466,25,8.0,YouTube,2,Happy,1,Hanging out,3,High,2,EDM,2
+U467,19,3.3,Radio,0,Happy,1,Relaxing,2,Medium,1,Pop,0
+U468,19,3.4,YouTube,2,Focused,4,Gym,1,Medium,1,Pop,0
+U469,17,5.1,Spotify,1,Happy,1,Studying,0,Low,0,Pop,0
+U470,24,1.7,Spotify,1,Happy,1,Gym,1,Low,0,Rock,1
+U471,26,2.3,YouTube,2,Focused,4,Relaxing,2,Low,0,Pop,0
+U472,15,4.1,Radio,0,Happy,1,Relaxing,2,Medium,1,Pop,0
+U473,36,3.1,YouTube,2,Sad,2,Hanging out,3,Medium,1,Rock,1
+U474,20,4.1,Radio,0,Relaxed,0,Relaxing,2,Medium,1,Rock,1
+U475,16,6.7,YouTube,2,Happy,1,Commuting,4,High,2,EDM,2
+U476,24,0.6,YouTube,2,Energetic,3,Hanging out,3,Medium,1,EDM,2
+U477,23,5.2,Spotify,1,Sad,2,Commuting,4,Medium,1,Rock,1
+U478,21,4.9,YouTube,2,Sad,2,Hanging out,3,High,2,EDM,2
+U479,17,5.6,YouTube,2,Energetic,3,Hanging out,3,Medium,1,EDM,2
+U480,21,5.3,YouTube,2,Energetic,3,Gym,1,High,2,EDM,2
+U481,21,5.3,YouTube,2,Focused,4,Gym,1,Medium,1,EDM,2
+U482,20,2.8,Radio,0,Focused,4,Gym,1,High,2,Rock,1
+U483,17,4.4,Spotify,1,Focused,4,Studying,0,Low,0,Rock,1
+U484,16,4.4,YouTube,2,Happy,1,Hanging out,3,High,2,EDM,2
+U485,29,4.8,Radio,0,Focused,4,Hanging out,3,High,2,Rock,1
+U486,21,1.5,Radio,0,Happy,1,Commuting,4,Medium,1,Rock,1
+U487,15,3.8,YouTube,2,Energetic,3,Studying,0,Medium,1,Rock,1
+U488,20,3.2,Spotify,1,Relaxed,0,Commuting,4,Medium,1,Rock,1
+U489,26,2.4,Spotify,1,Energetic,3,Gym,1,High,2,EDM,2
+U490,20,3.1,Spotify,1,Relaxed,0,Relaxing,2,Low,0,Pop,0
+U491,21,5.0,Spotify,1,Energetic,3,Gym,1,High,2,EDM,2
+U492,20,1.7,YouTube,2,Focused,4,Relaxing,2,Medium,1,Pop,0
+U493,17,6.3,Spotify,1,Energetic,3,Commuting,4,High,2,EDM,2
+U494,22,6.2,Spotify,1,Happy,1,Hanging out,3,Low,0,EDM,2
+U495,15,4.0,Spotify,1,Relaxed,0,Gym,1,High,2,EDM,2
+U496,22,1.7,Radio,0,Energetic,3,Studying,0,High,2,Rock,1
+U497,23,2.9,Spotify,1,Sad,2,Hanging out,3,High,2,EDM,2
+U498,26,4.6,Radio,0,Sad,2,Studying,0,Medium,1,Rock,1
+U499,15,4.6,Spotify,1,Focused,4,Studying,0,Medium,1,Pop,0
+U500,19,3.9,YouTube,2,Focused,4,Hanging out,3,Medium,1,Pop,0

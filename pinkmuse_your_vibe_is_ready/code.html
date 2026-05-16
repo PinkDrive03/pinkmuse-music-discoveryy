@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PinkMuse - Your Vibe</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#383434",
+                        "tertiary-container": "#e9d5ff",
+                        "inverse-surface": "#e9e0e1",
+                        "background": "#161313",
+                        "on-error": "#690005",
+                        "on-tertiary-container": "#744cac",
+                        "surface": "#161313",
+                        "secondary": "#c8c6c5",
+                        "on-secondary-container": "#bab8b7",
+                        "secondary-container": "#4a4949",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "surface-container": "#221f1f",
+                        "tertiary-fixed-dim": "#d7baff",
+                        "tertiary-fixed": "#eddcff",
+                        "on-primary-container": "#7a5761",
+                        "surface-tint": "#e7bbc6",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed-variant": "#5e3e47",
+                        "on-primary-fixed": "#2d141c",
+                        "outline": "#9b8d90",
+                        "on-background": "#e9e0e1",
+                        "on-surface": "#e9e0e1",
+                        "primary": "#fff8f8",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-surface-variant": "#d3c3c5",
+                        "tertiary": "#fff7ff",
+                        "on-tertiary-fixed": "#290055",
+                        "surface-variant": "#383434",
+                        "surface-dim": "#161313",
+                        "on-secondary": "#313030",
+                        "on-tertiary": "#411478",
+                        "surface-container-lowest": "#100d0e",
+                        "on-secondary-fixed-variant": "#474646",
+                        "inverse-primary": "#78555e",
+                        "primary-container": "#ffd1dc",
+                        "surface-container-low": "#1e1b1b",
+                        "primary-fixed-dim": "#e7bbc6",
+                        "primary-fixed": "#ffd9e2",
+                        "inverse-on-surface": "#332f30",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-high": "#2d292a",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-bright": "#3c3839",
+                        "error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#593090",
+                        "on-primary": "#452830",
+                        "outline-variant": "#4f4446"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "lg": "48px",
+                        "xl": "80px",
+                        "sm": "12px",
+                        "margin-desktop": "64px",
+                        "margin-mobile": "20px",
+                        "md": "24px",
+                        "xs": "4px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Sora"],
+                        "headline-xl": ["Sora"],
+                        "headline-md": ["Sora"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "headline-lg": ["Sora"],
+                        "body-md": ["Hanken Grotesk"],
+                        "label-md": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "headline-xl": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "1.0", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface/80 backdrop-blur-xl docked full-width top-0 sticky z-50 border-b border-white/10 shadow-sm shadow-primary/10">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-7xl mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-primary-fixed tracking-tight">PinkMuse</div>
+<nav class="hidden md:flex gap-lg items-center">
+<a class="text-on-surface-variant font-medium hover:text-primary-fixed-dim transition-colors duration-300 font-label-md text-label-md" href="../pinkmuse_home/code.html">Home</a>
+<a class="text-primary-fixed font-bold border-b-2 border-primary-fixed pb-1 hover:text-primary-fixed-dim transition-colors duration-300 font-label-md text-label-md opacity-80 scale-95 transition-all" href="../pinkmuse_tell_us_about_you/code.html">Discover</a>
+<a class="text-on-surface-variant font-medium hover:text-primary-fixed-dim transition-colors duration-300 font-label-md text-label-md" href="../pinkmuse_trends/code.html">Trends</a>
+</nav>
+<button class="text-primary-fixed hover:text-primary-fixed-dim transition-colors duration-300">
+<span class="material-symbols-outlined text-[28px]">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow relative flex flex-col items-center pt-xl pb-xl px-margin-mobile md:px-margin-desktop z-10">
+<!-- Ambient Background Glows -->
+<div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[80vw] h-[80vw] max-w-[800px] max-h-[800px] bg-primary-container/20 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+<div class="absolute bottom-0 right-0 w-[50vw] h-[50vw] bg-tertiary-container/10 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
+<!-- Result Hero -->
+<section class="text-center flex flex-col items-center justify-center w-full max-w-4xl mt-lg">
+<p class="font-label-md text-label-md text-primary-fixed-dim tracking-widest uppercase mb-base drop-shadow-[0_0_8px_rgba(255,209,220,0.5)]">Your Sonic Vibe Is</p>
+<h1 class="font-headline-xl text-headline-xl text-primary mb-xl drop-shadow-[0_4px_24px_rgba(255,217,226,0.3)]"><span id="predictedGenre">Dream Pop</span></h1>
+<!-- Static Decorative Visualizer -->
+<div class="flex items-end justify-center gap-2 h-24 mb-xl opacity-90">
+<div class="w-3 bg-gradient-to-t from-primary-fixed-dim to-tertiary-fixed rounded-t-full h-8 shadow-[0_0_10px_rgba(255,209,220,0.4)]"></div>
+<div class="w-3 bg-gradient-to-t from-primary-fixed-dim to-tertiary-fixed rounded-t-full h-16 shadow-[0_0_10px_rgba(255,209,220,0.4)]"></div>
+<div class="w-3 bg-gradient-to-t from-primary-fixed-dim to-tertiary-fixed rounded-t-full h-10 shadow-[0_0_10px_rgba(255,209,220,0.4)]"></div>
+<div class="w-3 bg-gradient-to-t from-primary-fixed-dim to-tertiary-fixed rounded-t-full h-24 shadow-[0_0_15px_rgba(255,209,220,0.6)]"></div>
+<div class="w-3 bg-gradient-to-t from-primary-fixed-dim to-tertiary-fixed rounded-t-full h-12 shadow-[0_0_10px_rgba(255,209,220,0.4)]"></div>
+<div class="w-3 bg-gradient-to-t from-primary-fixed-dim to-tertiary-fixed rounded-t-full h-20 shadow-[0_0_10px_rgba(255,209,220,0.4)]"></div>
+<div class="w-3 bg-gradient-to-t from-primary-fixed-dim to-tertiary-fixed rounded-t-full h-6 shadow-[0_0_10px_rgba(255,209,220,0.4)]"></div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col sm:flex-row gap-md items-center justify-center w-full">
+<button id="listenNowBtn" class="w-full sm:w-auto px-xl py-sm bg-primary-fixed text-on-primary-fixed font-label-md text-label-md rounded-full shadow-[0_8px_24px_rgba(255,209,220,0.4)] hover:shadow-[0_12px_32px_rgba(255,209,220,0.6)] hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-base">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                    Listen Now
+                </button>
+<button id="shareResultBtn" class="w-full sm:w-auto px-lg py-sm bg-surface-container-low/50 backdrop-blur-md border border-primary-fixed/30 text-primary-fixed font-label-md text-label-md rounded-full hover:bg-surface-container-low/80 hover:shadow-[0_0_15px_rgba(255,209,220,0.2)] transition-all duration-300 flex items-center justify-center gap-base">
+<span class="material-symbols-outlined">ios_share</span>
+                    Share Result
+                </button>
+</div>
+</section>
+<!-- Recommended Tracks (Glassmorphic Bento) -->
+<section class="w-full max-w-5xl mt-xl pt-lg border-t border-white/5">
+<h2 class="font-headline-md text-headline-md text-primary-fixed mb-md">Curated for this vibe</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Card 1 -->
+<div class="bg-surface-container-low/40 backdrop-blur-2xl border-t border-l border-white/10 rounded-xl p-md flex flex-col gap-base hover:bg-surface-container-low/60 transition-colors duration-300 group cursor-pointer">
+<div class="relative w-full aspect-square rounded-lg overflow-hidden shadow-lg mb-sm">
+<div class="absolute inset-0 bg-gradient-to-tr from-tertiary-container/40 to-transparent mix-blend-overlay z-10"></div>
+<img alt="Abstract art" class="object-cover w-full h-full transform group-hover:scale-105 transition-transform duration-500" data-alt="A dreamy, ethereal album cover art piece. The composition features blurred, soft-focus pastel pink and deep violet clouds floating in a midnight sky. Subtle light leaks and lens flares add a cinematic, glowing effect. The mood is nostalgic and atmospheric, fitting perfectly within a modern digital music interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCoCzoxTmTQmiQy46RWaN1y8oru2ghD08CFs1v3i6aL6wVic9taeK--aDI5XXZlt1UBe85NAw1pTL57ZFvKRvHy5lWnsYoTUNneBY17HNEblurmeaSB09ne1hxj9C-b4lkP1cx0f0X_tcQvhSP1lPXFWAG2233vcVMMeXU5ID3tTkmjliKjbIxxVspgMvjGjMGYvRU5STLa_P__10biF4uAusiPZpQwmkvBnnIxpLEs3V8td6og3MdbHrLLquSEHXhJGeM38EPPY42"/>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 bg-surface/40 backdrop-blur-sm">
+<span class="material-symbols-outlined text-primary-fixed text-[48px]" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-primary"><span id="track1Title">Midnight Echoes</span></h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mt-xs"><span id="track1Artist">Lunar Waves</span></p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-low/40 backdrop-blur-2xl border-t border-l border-white/10 rounded-xl p-md flex flex-col gap-base hover:bg-surface-container-low/60 transition-colors duration-300 group cursor-pointer">
+<div class="relative w-full aspect-square rounded-lg overflow-hidden shadow-lg mb-sm">
+<img alt="Abstract color flow" class="object-cover w-full h-full transform group-hover:scale-105 transition-transform duration-500" data-alt="A surreal and highly saturated abstract digital rendering. Smooth, liquid-like waves of luminous pink and iridescent purple intertwine against a dark void background. The glossy surface of the waves reflects a soft, diffused light, creating a tactile and mesmerizing visual texture. The overall aesthetic is hyper-modern and deeply relaxing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDinD9v0_TeQAZ1WOL06gwoWdp_hEZowlOcQQ0zrRvDvdp996uSWfZC7G9n6mm0-5oMaFMwW-XAlluuKfsRPdwTkHX7Br659zFUN1RM4eWLYs1InGcReYxpuukdSFWu8K18dkMG31ilQ20VD0iKpXWOz_1Demgvs3dvwu0B9aoCXvQb-1UJwsp93kvTAxcNwnftCtbbOelviYFcoJBUPBeuKQSDi7pQ9sk_D26h6z5FOLG22dd3LzPrmm5bG6TYHQtq_B8is5Diw6B-"/>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 bg-surface/40 backdrop-blur-sm">
+<span class="material-symbols-outlined text-primary-fixed text-[48px]" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-primary"><span id="track2Title">Velvet Skies</span></h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mt-xs"><span id="track2Artist">The Sleepers</span></p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-low/40 backdrop-blur-2xl border-t border-l border-white/10 rounded-xl p-md flex flex-col gap-base hover:bg-surface-container-low/60 transition-colors duration-300 group cursor-pointer">
+<div class="relative w-full aspect-square rounded-lg overflow-hidden shadow-lg mb-sm">
+<img alt="Neon glow abstract" class="object-cover w-full h-full transform group-hover:scale-105 transition-transform duration-500" data-alt="An atmospheric conceptual photography piece highlighting a single, glowing pink neon circle suspended in a dark, slightly foggy environment. The intense pink light casts a soft, radiant halo on the surrounding dark grey textures, creating a sharp contrast. The mood conveys isolation paired with a comforting, warm energy, typical of late-night listening sessions." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxtKbPErZvOXY-tJg8q0r0rHNBM3naZTbyuitDq5VHB4W22bdvqCcwz35oxBeSkez7runzZL0fHgEtnLlHuidottc_UpeoHFCSHRaKedKSRbfZf0W-u_SerqNd43LDFJ_Z2ZBnnBjXxrQK9gBtQpaw5oxOAWIa1JfEy07oc5pS5HOs5DGm84IXUZEy85TNTZy_mpS6iTrtzE-tzA1Bq6Ekf3w5Tt0hOMXOPwZjda212JKz8tLjRmvVaMxhk2RmsfK71R-QXIgAbzrI"/>
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 bg-surface/40 backdrop-blur-sm">
+<span class="material-symbols-outlined text-primary-fixed text-[48px]" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+</div>
+</div>
+<div>
+<h3 class="font-label-md text-label-md text-primary"><span id="track3Title">Static Bliss</span></h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mt-xs"><span id="track3Artist">Neon Currents</span></p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface-container-low/60 backdrop-blur-2xl border-t border-white/5 rounded-t-xl shadow-[0_-8px_30px_rgb(255,209,220,0.1)]">
+<button onclick="window.location.href='../pinkmuse_home/code.html'" class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-primary-fixed transition-all">
+<span class="font-label-sm text-label-sm-mobile mt-1">Home</span>
+</button>
+<button onclick="window.location.href='../pinkmuse_tell_us_about_you/code.html'" class="flex flex-col items-center justify-center bg-primary-container/20 text-primary-fixed rounded-full px-4 py-1 shadow-[0_0_15px_rgba(255,209,220,0.3)] hover:text-primary-fixed transition-all scale-90 duration-200">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">music_note</span>
+<span class="font-label-sm text-label-sm-mobile mt-1">Discover</span>
+</button>
+<button onclick="window.location.href='../pinkmuse_trends/code.html'" class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-primary-fixed transition-all">
+<span class="font-label-sm text-label-sm-mobile mt-1">Library</span>
+</button>
+</nav>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest full-width bottom border-t border-surface-variant/20 mb-20 md:mb-0 z-10 relative">
+<div class="w-full py-xl px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-base max-w-7xl mx-auto">
+<div class="font-headline-sm text-primary-fixed">© 2026 PinkMuse. Rhythm of the Dream.</div>
+<div class="flex gap-md font-body-md text-body-md text-on-surface-variant">
+<a class="text-on-surface-variant hover:text-primary-container underline transition-all" href="#">Privacy</a>
+<a class="text-on-surface-variant hover:text-primary-container underline transition-all" href="#">Terms</a>
+<a class="text-on-surface-variant hover:text-primary-container underline transition-all" href="#">Support</a>
+</div>
+</div>
+</footer>
+<script>
+  const pred = localStorage.getItem("pinkmusePrediction");
+  if (pred) {
+    try {
+      const data = JSON.parse(pred);
+      document.getElementById("predictedGenre").textContent = data.genre || "Unknown";
+      const tracks = data.tracks || [];
+      if (tracks[0]) {
+        document.getElementById("track1Title").textContent = tracks[0].title;
+        document.getElementById("track1Artist").textContent = tracks[0].artist;
+      }
+      if (tracks[1]) {
+        document.getElementById("track2Title").textContent = tracks[1].title;
+        document.getElementById("track2Artist").textContent = tracks[1].artist;
+      }
+      if (tracks[2]) {
+        document.getElementById("track3Title").textContent = tracks[2].title;
+        document.getElementById("track3Artist").textContent = tracks[2].artist;
+      }
+    } catch(e) {}
+  }
+
+  const listenBtn = document.getElementById("listenNowBtn");
+  const shareBtn = document.getElementById("shareResultBtn");
+
+  listenBtn?.addEventListener("click", () => {
+    const genre = (document.getElementById("predictedGenre")?.textContent || "music").trim();
+    const q = encodeURIComponent(`${genre} playlist`);
+    const selectedPlatform = (localStorage.getItem("pinkmuseSelectedPlatform") || "spotify").toLowerCase();
+
+    if (selectedPlatform === "youtube" || selectedPlatform === "radio") {
+      window.open(`https://www.youtube.com/results?search_query=${q}`, "_blank");
+      return;
+    }
+
+    window.open(`https://open.spotify.com/search/${q}`, "_blank");
+  });
+
+  shareBtn?.addEventListener("click", async () => {
+    const genre = (document.getElementById("predictedGenre")?.textContent || "Unknown").trim();
+    const t1 = document.getElementById("track1Title")?.textContent || "";
+    const t2 = document.getElementById("track2Title")?.textContent || "";
+    const t3 = document.getElementById("track3Title")?.textContent || "";
+    const text = `My PinkMuse vibe is ${genre}. Picks: ${t1}, ${t2}, ${t3}`;
+
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: "PinkMuse Result", text });
+      } else {
+        await navigator.clipboard.writeText(text);
+        alert("Result copied to clipboard");
+      }
+    } catch (_) {
+      // user cancelled share
+    }
+  });
+</script>
+</body></html>

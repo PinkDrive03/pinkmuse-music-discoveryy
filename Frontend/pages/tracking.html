@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>PinkMuse - Profile Tracking</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sora: ["Sora", "sans-serif"],
+            hanken: ["Hanken Grotesk", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Hanken Grotesk", sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(112, 242, 164, 0.14), transparent 28%),
+        radial-gradient(circle at 82% 8%, rgba(255, 143, 189, 0.20), transparent 30%),
+        radial-gradient(circle at 52% 82%, rgba(123, 211, 255, 0.13), transparent 32%),
+        #100d12;
+      color: #fff8f8;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image:
+        linear-gradient(rgba(255,255,255,.42) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.42) 1px, transparent 1px);
+      background-size: 44px 44px;
+      z-index: 0;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 209, 220, 0.16);
+      box-shadow: 0 24px 80px rgba(255, 143, 189, 0.08);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    .panel {
+      background: linear-gradient(135deg, rgba(255,255,255,0.07), rgba(255,255,255,0.035));
+      border: 1px solid rgba(255, 209, 220, 0.16);
+      box-shadow: 0 24px 80px rgba(255, 143, 189, 0.08);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      transition: all 0.25s ease;
+    }
+
+    .panel:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 28px 90px rgba(255, 143, 189, 0.14),
+        inset 0 1px 0 rgba(255,255,255,.08);
+    }
+
+    .orb {
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,.38), transparent 18%),
+        radial-gradient(circle at 65% 40%, rgba(255, 143, 189, .85), transparent 28%),
+        radial-gradient(circle at 35% 75%, rgba(123, 211, 255, .75), transparent 30%),
+        radial-gradient(circle at 70% 80%, rgba(112, 242, 164, .55), transparent 28%),
+        #1a1015;
+      box-shadow:
+        0 0 60px rgba(255, 143, 189, 0.26),
+        0 0 100px rgba(123, 211, 255, 0.14);
+      animation: orbFloat 5s ease-in-out infinite;
+    }
+
+    @keyframes orbFloat {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+      }
+      50% {
+        transform: translateY(-10px) scale(1.03);
+      }
+    }
+
+    .bar-fill {
+      box-shadow: 0 0 18px rgba(255, 143, 189, 0.38);
+    }
+
+    .pulse-ring {
+      animation: pulseRing 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% {
+        transform: scale(1);
+        opacity: .45;
+      }
+      50% {
+        transform: scale(1.12);
+        opacity: .85;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen overflow-x-hidden">
+  <header class="sticky top-0 z-50 bg-[#100d12]/80 backdrop-blur-2xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-5 md:px-16 py-4 flex items-center justify-between">
+      <a href="index.html" class="font-sora font-extrabold text-2xl tracking-tight text-[#ffc7dc]">
+        PinkMuse
+      </a>
+
+      <nav class="hidden md:flex items-center gap-10 text-sm font-bold tracking-wide">
+        <a href="index.html" class="text-white/65 hover:text-[#ffc7dc] transition">Home</a>
+        <a href="survey.html" class="text-white/65 hover:text-[#ffc7dc] transition">Discover</a>
+        <a href="trends.html" class="text-white/65 hover:text-[#ffc7dc] transition">Trends</a>
+        <a href="tracking.html" class="text-[#ffc7dc] border-b border-[#ffc7dc] pb-1">Profile</a>
+        <a href="result.html" class="text-white/65 hover:text-[#ffc7dc] transition">Your Vibe</a>
+      </nav>
+
+      <a href="tracking.html" class="w-11 h-11 rounded-full glass flex items-center justify-center hover:scale-105 transition">
+        <span class="material-symbols-outlined text-[#ffc7dc]">account_circle</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-7xl mx-auto px-5 md:px-16 py-10 md:py-16">
+    <section class="grid grid-cols-1 lg:grid-cols-[330px_1fr] gap-6">
+      <aside class="panel rounded-[2rem] p-6 h-fit lg:sticky lg:top-24">
+        <div class="flex flex-col items-center text-center">
+          <div class="relative mb-6">
+            <div class="absolute inset-0 rounded-full bg-[#ffc7dc]/20 pulse-ring"></div>
+            <div class="orb relative w-36 h-36 rounded-full"></div>
+          </div>
+
+          <p class="text-xs uppercase tracking-[0.28em] text-[#ffc7dc]/80 font-bold mb-2">
+            PinkMuse Profile
+          </p>
+
+          <h1 id="profileName" class="font-sora text-3xl font-extrabold mb-2">
+            Your Music Self
+          </h1>
+
+          <p id="profileSummary" class="text-white/65 leading-7">
+            Your listening identity is built from mood, stress, energy, and music purpose.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 mt-7">
+          <div class="rounded-2xl bg-white/[0.055] border border-white/10 p-4">
+            <p class="text-white/45 text-sm">Mood</p>
+            <p id="sideMood" class="font-sora text-xl font-bold text-[#ffc7dc] mt-1">Bright</p>
+          </div>
+
+          <div class="rounded-2xl bg-white/[0.055] border border-white/10 p-4">
+            <p class="text-white/45 text-sm">Vibe</p>
+            <p id="sideVibe" class="font-sora text-xl font-bold text-[#7bd3ff] mt-1">Lo-fi</p>
+          </div>
+
+          <div class="rounded-2xl bg-white/[0.055] border border-white/10 p-4">
+            <p class="text-white/45 text-sm">Stress</p>
+            <p id="sideStress" class="font-sora text-xl font-bold text-[#ff5a6f] mt-1">50%</p>
+          </div>
+
+          <div class="rounded-2xl bg-white/[0.055] border border-white/10 p-4">
+            <p class="text-white/45 text-sm">Energy</p>
+            <p id="sideEnergy" class="font-sora text-xl font-bold text-[#ffdd78] mt-1">70%</p>
+          </div>
+        </div>
+
+        <a href="survey.html" class="mt-6 w-full rounded-full bg-[#ffc7dc] text-[#2d141c] px-6 py-4 font-extrabold flex items-center justify-center gap-2 hover:-translate-y-1 transition">
+          <span class="material-symbols-outlined">refresh</span>
+          Update Profile
+        </a>
+      </aside>
+
+      <section class="space-y-6">
+        <div class="panel rounded-[2rem] p-7 md:p-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+            <div>
+              <p class="uppercase tracking-[0.32em] text-[#ffc7dc]/80 text-xs font-bold mb-4">
+                Personal Tracking System
+              </p>
+              <h2 class="font-sora text-4xl md:text-6xl font-extrabold tracking-[-0.05em] leading-[0.95]">
+                Mood, habits, and music needs
+              </h2>
+            </div>
+
+            <div class="rounded-3xl bg-white/[0.055] border border-white/10 p-5 min-w-[220px]">
+              <p class="text-white/50 text-sm">Current Persona</p>
+              <p id="currentPersona" class="font-sora text-2xl font-bold text-[#ffc7dc] mt-1">
+                The Calm Listener
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div class="panel rounded-3xl p-5">
+            <span class="material-symbols-outlined text-[#7bd3ff] text-3xl">schedule</span>
+            <p class="text-white/50 text-sm mt-4">Daily Listening</p>
+            <p id="hoursCard" class="font-sora text-3xl font-bold text-[#7bd3ff] mt-1">4 hrs</p>
+          </div>
+
+          <div class="panel rounded-3xl p-5">
+            <span class="material-symbols-outlined text-[#ff5a6f] text-3xl">warning</span>
+            <p class="text-white/50 text-sm mt-4">Stress Signal</p>
+            <p id="stressCard" class="font-sora text-3xl font-bold text-[#ff5a6f] mt-1">50%</p>
+          </div>
+
+          <div class="panel rounded-3xl p-5">
+            <span class="material-symbols-outlined text-[#ffdd78] text-3xl">bolt</span>
+            <p class="text-white/50 text-sm mt-4">Energy Signal</p>
+            <p id="energyCard" class="font-sora text-3xl font-bold text-[#ffdd78] mt-1">70%</p>
+          </div>
+
+          <div class="panel rounded-3xl p-5">
+            <span class="material-symbols-outlined text-[#70f2a4] text-3xl">explore</span>
+            <p class="text-white/50 text-sm mt-4">Discovery Style</p>
+            <p id="discoveryCard" class="font-sora text-3xl font-bold text-[#70f2a4] mt-1">Balanced</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="panel rounded-[2rem] p-6">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="font-sora text-2xl font-bold">Mood Pulse</h3>
+              <span class="material-symbols-outlined text-[#ffc7dc]">mood</span>
+            </div>
+            <div id="moodPulse" class="space-y-5"></div>
+          </div>
+
+          <div class="panel rounded-[2rem] p-6">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="font-sora text-2xl font-bold">Habit Signal</h3>
+              <span class="material-symbols-outlined text-[#7bd3ff]">headphones</span>
+            </div>
+            <div id="habitSignal" class="space-y-5"></div>
+          </div>
+
+          <div class="panel rounded-[2rem] p-6">
+            <div class="flex items-center justify-between mb-6">
+              <h3 class="font-sora text-2xl font-bold">Music Needs</h3>
+              <span class="material-symbols-outlined text-[#70f2a4]">psychology</span>
+            </div>
+            <div id="needSignal" class="space-y-5"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[1.15fr_.85fr] gap-5">
+          <div class="panel rounded-[2rem] p-7">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+              <div>
+                <p class="uppercase tracking-[0.28em] text-[#ffc7dc]/75 text-xs font-bold mb-3">
+                  Timeline
+                </p>
+                <h3 class="font-sora text-3xl md:text-5xl font-extrabold tracking-[-0.04em]">
+                  Recent vibe history
+                </h3>
+              </div>
+              <button id="clearHistoryBtn" class="rounded-full border border-white/10 px-5 py-3 text-sm font-bold text-white/65 hover:text-[#ffc7dc] hover:border-[#ffc7dc]/40 transition">
+                Clear history
+              </button>
+            </div>
+
+            <div id="historyList" class="space-y-4"></div>
+          </div>
+
+          <div class="panel rounded-[2rem] p-7">
+            <p class="uppercase tracking-[0.28em] text-[#ffc7dc]/75 text-xs font-bold mb-3">
+              Insights
+            </p>
+            <h3 class="font-sora text-3xl font-bold mb-5">
+              What PinkMuse sees
+            </h3>
+
+            <div id="insightList" class="space-y-4 text-white/70 leading-7"></div>
+          </div>
+        </div>
+
+        <div class="panel rounded-[2rem] p-7 md:p-10">
+          <div class="grid grid-cols-1 lg:grid-cols-[.8fr_1.2fr] gap-8 items-center">
+            <div>
+              <p class="uppercase tracking-[0.28em] text-[#ffc7dc]/75 text-xs font-bold mb-3">
+                Recommendation
+              </p>
+              <h3 class="font-sora text-3xl md:text-5xl font-extrabold tracking-[-0.04em] mb-5">
+                Your next listening move
+              </h3>
+              <p id="smartSuggestion" class="text-white/70 leading-8">
+                Take the quiz again with your current mood to refresh your music persona.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="rounded-3xl p-5 bg-[#70f2a4]/15 border border-[#70f2a4]/30">
+                <p class="text-[#70f2a4] font-bold mb-1">Calm</p>
+                <p class="text-white/60 text-sm">Best when stress is high.</p>
+              </div>
+
+              <div class="rounded-3xl p-5 bg-[#ffdd78]/15 border border-[#ffdd78]/30">
+                <p class="text-[#ffdd78] font-bold mb-1">Focus</p>
+                <p class="text-white/60 text-sm">Best for study and work.</p>
+              </div>
+
+              <div class="rounded-3xl p-5 bg-[#ff5a6f]/15 border border-[#ff5a6f]/30">
+                <p class="text-[#ff5a6f] font-bold mb-1">Energy</p>
+                <p class="text-white/60 text-sm">Best for movement.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-[#100d12]/85 backdrop-blur-2xl border-t border-white/10">
+    <a href="index.html" class="flex flex-col items-center text-white/60">
+      <span class="material-symbols-outlined">home</span>
+      <span class="text-xs mt-1">Home</span>
+    </a>
+
+    <a href="survey.html" class="flex flex-col items-center text-white/60">
+      <span class="material-symbols-outlined">music_note</span>
+      <span class="text-xs mt-1">Discover</span>
+    </a>
+
+    <a href="trends.html" class="flex flex-col items-center text-white/60">
+      <span class="material-symbols-outlined">trending_up</span>
+      <span class="text-xs mt-1">Trends</span>
+    </a>
+
+    <a href="tracking.html" class="flex flex-col items-center text-[#ffc7dc]">
+      <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">account_circle</span>
+      <span class="text-xs mt-1">Profile</span>
+    </a>
+  </nav>
+
+  <script>
+    function safeJsonParse(value, fallback) {
+      try {
+        return value ? JSON.parse(value) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function getSurveyData() {
+      return safeJsonParse(localStorage.getItem("pinkmuseSurveyData"), {
+        age: 18,
+        hours: 4,
+        platform: "spotify",
+        activities: ["relax"],
+        mood: "happy",
+        energy: 70,
+        mission: "focus",
+        stress: 50,
+        lyrics: "soft_vocals",
+        discovery: "balanced"
+      });
+    }
+
+    function getResultData() {
+      return safeJsonParse(localStorage.getItem("pinkmuseResult") || localStorage.getItem("pinkmuse_result"), {
+        predictedVibe: "Lo-fi Chill",
+        matchScore: 91,
+        topVibes: [
+          { name: "Lo-fi Chill", score: 91 },
+          { name: "Dream Pop", score: 73 },
+          { name: "Acoustic", score: 68 }
+        ],
+        soundMission: "Deep Focus"
+      });
+    }
+
+    function labelize(value) {
+      const map = {
+        happy: "Bright",
+        sad: "Rainy",
+        fire: "Fire",
+        chill: "Chill",
+        focus: "Focus",
+        calm: "Calm",
+        hype: "Hype",
+        sleep: "Sleep",
+        heal: "Healing",
+        confidence: "Confidence",
+        instrumental: "Instrumental",
+        soft_vocals: "Soft Vocals",
+        full_lyrics: "Full Lyrics",
+        safe: "Safe",
+        balanced: "Balanced",
+        surprise: "Surprise Me",
+        spotify: "Spotify",
+        youtube: "YouTube",
+        radio: "Radio / Other"
+      };
+
+      return map[value] || String(value || "Unknown").replaceAll("_", " ");
+    }
+
+    function setText(id, value) {
+      const element = document.getElementById(id);
+      if (element) element.textContent = value;
+    }
+
+    function barRow(label, value, color) {
+      const safeValue = Math.max(0, Math.min(100, Number(value) || 0));
+
+      return `
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-white/70">${label}</span>
+            <strong style="color:${color}">${safeValue}%</strong>
+          </div>
+          <div class="h-3 rounded-full bg-white/10 overflow-hidden">
+            <div class="bar-fill h-full rounded-full" style="width:${safeValue}%; background:${color};"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function getHistory() {
+      const stored = safeJsonParse(localStorage.getItem("pinkmuseHistory"), []);
+
+      if (Array.isArray(stored) && stored.length > 0) return stored;
+
+      const survey = getSurveyData();
+      const result = getResultData();
+
+      return [
+        {
+          date: "Current Session",
+          vibe: result.predictedVibe || "Lo-fi Chill",
+          mission: result.soundMission || labelize(survey.mission),
+          mood: survey.mood || "happy",
+          stress: survey.stress || 50,
+          energy: survey.energy || 70
+        },
+        {
+          date: "Previous Mood",
+          vibe: "Dream Pop",
+          mission: "Emotional Reset",
+          mood: "sad",
+          stress: 72,
+          energy: 38
+        },
+        {
+          date: "Earlier Session",
+          vibe: "Pop",
+          mission: "Confidence Boost",
+          mood: "happy",
+          stress: 28,
+          energy: 86
+        }
+      ];
+    }
+
+    function renderTracking() {
+      const survey = getSurveyData();
+      const result = getResultData();
+      const history = getHistory();
+
+      const vibe = result.predictedVibe || "Lo-fi Chill";
+      const mission = result.soundMission || labelize(survey.mission);
+      const mood = labelize(survey.mood);
+      const stress = Number(survey.stress || result.stressLevel || 50);
+      const energy = Number(survey.energy || result.energyLevel || 70);
+      const hours = Number(survey.hours || 4);
+      const discovery = labelize(survey.discovery);
+
+      setText("profileName", vibe);
+      setText("profileSummary", `Your current profile leans toward ${mission.toLowerCase()} with ${mood.toLowerCase()} mood signals.`);
+      setText("sideMood", mood);
+      setText("sideVibe", vibe);
+      setText("sideStress", `${stress}%`);
+      setText("sideEnergy", `${energy}%`);
+      setText("currentPersona", vibe);
+      setText("hoursCard", `${hours} hrs`);
+      setText("stressCard", `${stress}%`);
+      setText("energyCard", `${energy}%`);
+      setText("discoveryCard", discovery);
+
+      document.getElementById("moodPulse").innerHTML = [
+        barRow("Stress intensity", stress, "#ff5a6f"),
+        barRow("Mood brightness", survey.mood === "happy" ? 86 : survey.mood === "fire" ? 92 : survey.mood === "sad" ? 38 : 58, "#ffc7dc"),
+        barRow("Calm potential", Math.max(15, 100 - stress), "#70f2a4")
+      ].join("");
+
+      document.getElementById("habitSignal").innerHTML = [
+        barRow("Daily listening", Math.min(100, Math.round((hours / 24) * 100)), "#7bd3ff"),
+        barRow("Energy demand", energy, "#ffdd78"),
+        barRow("Discovery openness", survey.discovery === "surprise" ? 90 : survey.discovery === "balanced" ? 65 : 38, "#cdb2ff")
+      ].join("");
+
+      document.getElementById("needSignal").innerHTML = [
+        barRow("Focus need", survey.mission === "focus" ? 92 : 48, "#7bd3ff"),
+        barRow("Emotional support", survey.mission === "heal" || survey.mood === "sad" ? 88 : 45, "#ffc7dc"),
+        barRow("Hype need", survey.mission === "hype" || survey.mood === "fire" ? 94 : 36, "#ff5a6f")
+      ].join("");
+
+      document.getElementById("historyList").innerHTML = history.map((item, index) => {
+        const color =
+          String(item.vibe).includes("EDM") ? "#ff5a6f" :
+          String(item.vibe).includes("Pop") ? "#ffc7dc" :
+          String(item.vibe).includes("Lo-fi") ? "#7bd3ff" :
+          String(item.vibe).includes("Acoustic") ? "#ffdd78" :
+          "#cdb2ff";
+
+        return `
+          <div class="rounded-3xl bg-white/[0.045] border border-white/10 p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <p class="text-white/45 text-sm mb-1">${item.date || `Session ${index + 1}`}</p>
+              <h4 class="font-sora text-2xl font-bold" style="color:${color}">${item.vibe}</h4>
+              <p class="text-white/65 mt-1">${item.mission} • Mood: ${labelize(item.mood)}</p>
+            </div>
+
+            <div class="flex gap-3">
+              <div class="rounded-2xl bg-white/[0.055] border border-white/10 px-4 py-3 text-center">
+                <p class="text-white/45 text-xs">Stress</p>
+                <p class="font-bold text-[#ff5a6f]">${item.stress}%</p>
+              </div>
+              <div class="rounded-2xl bg-white/[0.055] border border-white/10 px-4 py-3 text-center">
+                <p class="text-white/45 text-xs">Energy</p>
+                <p class="font-bold text-[#ffdd78]">${item.energy}%</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const insights = [];
+
+      if (stress >= 70) {
+        insights.push("Your stress signal is high, so PinkMuse recommends calmer sound textures.");
+      } else {
+        insights.push("Your stress signal is manageable, so your playlist can include more variety.");
+      }
+
+      if (energy >= 75) {
+        insights.push("Your energy signal supports upbeat, pop, EDM, or movement-based tracks.");
+      } else if (energy <= 35) {
+        insights.push("Your energy signal is soft, so ambient, acoustic, or lo-fi tracks may fit better.");
+      } else {
+        insights.push("Your energy is balanced, which works well with hybrid playlists.");
+      }
+
+      if (survey.lyrics === "instrumental") {
+        insights.push("You lean toward fewer lyrics, which is useful for study and focus modes.");
+      } else if (survey.lyrics === "full_lyrics") {
+        insights.push("You lean toward lyrical music, so emotional storytelling may fit your taste.");
+      } else {
+        insights.push("Soft vocals may be your sweet spot: expressive but not too distracting.");
+      }
+
+      document.getElementById("insightList").innerHTML = insights.map(item => `
+        <div class="flex gap-3">
+          <span class="material-symbols-outlined text-[#ffc7dc] text-[20px] mt-1">check_circle</span>
+          <span>${item}</span>
+        </div>
+      `).join("");
+
+      let suggestion = "Take the quiz again when your mood changes to refresh your music profile.";
+
+      if (stress >= 70 && energy <= 45) {
+        suggestion = "Try a calm reset playlist: lo-fi, ambient sleep, or soft acoustic tracks with low vocals.";
+      } else if (energy >= 80) {
+        suggestion = "Try an energy boost playlist: EDM, pop, or high-tempo tracks for movement and motivation.";
+      } else if (survey.mission === "focus") {
+        suggestion = "Try a deep focus playlist with instrumental lo-fi, soft beats, and fewer vocal distractions.";
+      } else if (survey.mission === "heal") {
+        suggestion = "Try an emotional healing playlist with R&B, dream pop, and soft lyrical tracks.";
+      }
+
+      setText("smartSuggestion", suggestion);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderTracking();
+
+      const clearBtn = document.getElementById("clearHistoryBtn");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          localStorage.removeItem("pinkmuseHistory");
+          renderTracking();
+        });
+      }
+    });
+  </script>
+</body>
+</html>

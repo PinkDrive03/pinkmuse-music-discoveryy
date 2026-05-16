@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>PinkMuse - Music Profile Survey</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            background: "#120d10",
+            surface: "#161113",
+            "pink-soft": "#ffd1dc",
+            "pink-hot": "#ff8fbd",
+            "purple-soft": "#cdb2ff",
+            "blue-soft": "#7bd3ff",
+            "green-soft": "#70f2a4",
+            "gold-soft": "#ffdd78",
+            "red-soft": "#ff5a6f",
+            "text-main": "#fff8f8",
+            "text-muted": "rgba(255,248,248,.68)"
+          },
+          fontFamily: {
+            sora: ["Sora", "sans-serif"],
+            hanken: ["Hanken Grotesk", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Hanken Grotesk", sans-serif;
+      background:
+        radial-gradient(circle at 18% 8%, rgba(255, 143, 189, 0.22), transparent 30%),
+        radial-gradient(circle at 82% 12%, rgba(205, 178, 255, 0.18), transparent 32%),
+        radial-gradient(circle at 50% 68%, rgba(123, 211, 255, 0.10), transparent 36%),
+        #120d10;
+      color: #fff8f8;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image:
+        linear-gradient(rgba(255,255,255,.42) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.42) 1px, transparent 1px);
+      background-size: 44px 44px;
+      z-index: 0;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .glass-panel {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 209, 220, 0.16);
+      border-top: 1px solid rgba(255, 209, 220, 0.28);
+      box-shadow: 0 24px 80px rgba(255, 143, 189, 0.08);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      transition: all 0.25s ease;
+    }
+
+    .glass-panel::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 143, 189, 0.22),
+        rgba(205, 178, 255, 0.16),
+        rgba(123, 211, 255, 0.10),
+        rgba(255, 209, 220, 0.16)
+      );
+      opacity: 0.32;
+      z-index: -1;
+      border-radius: inherit;
+    }
+
+    .glass-panel:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 0 30px rgba(255, 143, 189, 0.18),
+        0 0 52px rgba(205, 178, 255, 0.12);
+    }
+
+    .choice-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 209, 220, 0.15);
+      color: rgba(255, 248, 248, 0.68);
+      transition: all 0.25s ease;
+    }
+
+    label:hover .choice-card {
+      transform: translateY(-2px) scale(1.01);
+      border-color: rgba(255, 209, 220, 0.36);
+      color: #fff8f8;
+    }
+
+    .peer:checked + .choice-card {
+      color: #fff8f8;
+      border-color: rgba(255, 209, 220, 0.78);
+      box-shadow:
+        0 0 20px rgba(255, 143, 189, 0.24),
+        0 0 34px rgba(205, 178, 255, 0.16);
+    }
+
+    label:has(input[name="activity"][value="study"]:checked) .choice-card {
+      background: linear-gradient(135deg, rgba(123, 211, 255, 0.22), rgba(255, 199, 220, 0.12));
+      border-color: rgba(123, 211, 255, 0.7);
+    }
+
+    label:has(input[name="activity"][value="gym"]:checked) .choice-card {
+      background: linear-gradient(135deg, rgba(255, 125, 84, 0.24), rgba(255, 143, 189, 0.14));
+      border-color: rgba(255, 125, 84, 0.75);
+    }
+
+    label:has(input[name="activity"][value="relax"]:checked) .choice-card {
+      background: linear-gradient(135deg, rgba(205, 178, 255, 0.25), rgba(255, 199, 220, 0.14));
+      border-color: rgba(205, 178, 255, 0.75);
+    }
+
+    label:has(input[name="activity"][value="outing"]:checked) .choice-card {
+      background: linear-gradient(135deg, rgba(255, 143, 189, 0.25), rgba(255, 221, 120, 0.14));
+      border-color: rgba(255, 143, 189, 0.8);
+    }
+
+    label:has(input[name="mission"][value="focus"]:checked) .choice-card {
+      background: linear-gradient(135deg, rgba(123, 211, 255, 0.22), rgba(205, 178, 255, 0.12));
+      border-color: rgba(123, 211, 255, 0.7);
+    }
+
+    label:has(input[name="mission"][value="calm"]:checked) .choice-card {
+      background: linear-gradient(135deg, rgba(112, 242, 164, 0.22), rgba(205, 178, 255, 0.14));
+      border-color: rgba(112, 242, 164, 0.7);
+    }
+
+    label:has(input[name="mission"][value="hype"]:checked) .choice-card {
+      background: linear-gradient(135deg, rgba(255, 125, 84, 0.26), rgba(255, 221, 120, 0.14));
+      border-color: rgba(255, 125, 84, 0.75);
+    }
+
+    label:has(input[name="mission"][value="sleep"]:checked) .choice-card {
+      background: linear-gradient(135deg, rgba(116, 138, 255, 0.25), rgba(205, 178, 255, 0.16));
+      border-color: rgba(116, 138, 255, 0.75);
+    }
+
+    label:has(input[name="mission"][value="heal"]:checked) .choice-card {
+      background: linear-gradient(135deg, rgba(255, 143, 189, 0.26), rgba(205, 178, 255, 0.14));
+      border-color: rgba(255, 143, 189, 0.78);
+    }
+
+    label:has(input[name="mission"][value="confidence"]:checked) .choice-card {
+      background: linear-gradient(135deg, rgba(255, 221, 120, 0.24), rgba(255, 143, 189, 0.18));
+      border-color: rgba(255, 221, 120, 0.78);
+    }
+
+    .mood-choice {
+      padding: 12px 18px;
+      border-radius: 18px;
+      border: 1px solid transparent;
+      opacity: 0.55;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .mood-choice:hover {
+      opacity: 1;
+      transform: translateY(-2px) scale(1.05);
+    }
+
+    .mood-choice:has(input:checked) {
+      opacity: 1 !important;
+      border-color: rgba(255, 209, 220, 0.78);
+      box-shadow:
+        0 0 20px rgba(255, 143, 189, 0.26),
+        0 0 30px rgba(205, 178, 255, 0.18);
+    }
+
+    .mood-choice:has(input[value="chill"]:checked) {
+      background: linear-gradient(135deg, rgba(123, 211, 255, 0.28), rgba(205, 178, 255, 0.16));
+      border-color: rgba(123, 211, 255, 0.8);
+    }
+
+    .mood-choice:has(input[value="happy"]:checked) {
+      background: linear-gradient(135deg, rgba(255, 221, 120, 0.28), rgba(255, 143, 189, 0.18));
+      border-color: rgba(255, 221, 120, 0.8);
+    }
+
+    .mood-choice:has(input[value="sad"]:checked) {
+      background: linear-gradient(135deg, rgba(119, 167, 255, 0.28), rgba(168, 134, 255, 0.18));
+      border-color: rgba(119, 167, 255, 0.8);
+    }
+
+    .mood-choice:has(input[value="fire"]:checked) {
+      background: linear-gradient(135deg, rgba(255, 125, 84, 0.30), rgba(255, 143, 189, 0.20));
+      border-color: rgba(255, 125, 84, 0.85);
+    }
+
+    input[type="number"] {
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(255, 209, 220, 0.18);
+      color: #fff8f8;
+      transition: all 0.25s ease;
+    }
+
+    input[type="number"]:focus {
+      outline: none;
+      border-color: rgba(255, 209, 220, 0.75);
+      box-shadow: 0 0 0 4px rgba(255, 143, 189, 0.12);
+    }
+
+    input[type="number"]::placeholder {
+      color: rgba(255, 248, 248, 0.38);
+    }
+
+    input[type="range"] {
+      accent-color: #ffc7dc;
+    }
+
+    .progress-fill {
+      width: 0%;
+      transition: width 0.35s ease;
+      box-shadow: 0 0 20px rgba(255, 143, 189, 0.45);
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, #ffc7dc, #cdb2ff);
+      color: #2d141c;
+      box-shadow: 0 18px 45px rgba(255, 143, 189, 0.24);
+      transition: all 0.25s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 24px 60px rgba(255, 143, 189, 0.34);
+    }
+
+    .floating-note {
+      animation: floaty 4.2s ease-in-out infinite;
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+
+<body class="bg-background text-text-main min-h-screen flex flex-col overflow-x-hidden">
+  <header class="sticky top-0 z-50 bg-[#120d10]/80 backdrop-blur-2xl border-b border-white/10">
+    <div class="flex justify-between items-center w-full px-5 md:px-16 py-4 max-w-7xl mx-auto">
+      <a href="index.html" class="font-sora text-2xl font-extrabold text-pink-soft tracking-tight">
+        PinkMuse
+      </a>
+
+      <nav class="hidden md:flex gap-10 items-center text-sm font-bold tracking-wide">
+        <a href="index.html" class="text-white/70 hover:text-pink-soft transition">Home</a>
+        <a href="survey.html" class="text-pink-soft border-b border-pink-soft pb-1">Discover</a>
+        <a href="trends.html" class="text-white/70 hover:text-pink-soft transition">Trends</a>
+        <a href="tracking.html" class="text-white/70 hover:text-pink-soft transition">Profile</a>
+        <a href="result.html" class="text-white/70 hover:text-pink-soft transition">Your Vibe</a>
+      </nav>
+
+      <a href="tracking.html" class="w-11 h-11 rounded-full glass-panel flex items-center justify-center hover:scale-105 transition" title="Open profile tracking">
+        <span class="material-symbols-outlined text-pink-soft">account_circle</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="relative z-10 flex-grow w-full max-w-7xl mx-auto px-5 md:px-16 py-12 md:py-20">
+    <div class="absolute top-10 left-1/4 w-96 h-96 bg-pink-hot/10 rounded-full blur-[110px] -z-10 pointer-events-none"></div>
+    <div class="absolute bottom-20 right-1/4 w-96 h-96 bg-purple-soft/10 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+
+    <section class="max-w-4xl mx-auto text-center mb-10">
+      <div class="inline-flex items-center gap-2 rounded-full border border-pink-soft/20 bg-white/5 px-4 py-2 text-sm text-pink-soft mb-5">
+        <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+        AI music mood scanner
+      </div>
+
+      <h1 class="font-sora text-5xl md:text-7xl font-extrabold tracking-[-0.05em] leading-[0.95] mb-5">
+        Shape Your Sound
+      </h1>
+
+      <p class="text-lg md:text-xl text-text-muted max-w-2xl mx-auto leading-8">
+        Tell PinkMuse what you are feeling, doing, and needing right now. We will turn it into a personalized music persona.
+      </p>
+    </section>
+
+    <section class="max-w-4xl mx-auto mb-8 glass-panel rounded-[1.75rem] p-5">
+      <div class="flex items-center justify-between gap-4 mb-3">
+        <div>
+          <p class="text-sm uppercase tracking-[0.24em] text-pink-soft font-bold">Survey Progress</p>
+          <p id="progressText" class="text-text-muted text-sm mt-1">0% completed</p>
+        </div>
+
+        <div class="floating-note w-12 h-12 rounded-2xl bg-pink-soft/15 flex items-center justify-center">
+          <span class="material-symbols-outlined text-pink-soft">graphic_eq</span>
+        </div>
+      </div>
+
+      <div class="h-3 rounded-full bg-white/10 overflow-hidden">
+        <div id="progressFill" class="progress-fill h-full rounded-full bg-gradient-to-r from-pink-hot via-pink-soft to-purple-soft"></div>
+      </div>
+    </section>
+
+    <form id="surveyForm" class="max-w-4xl mx-auto space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="glass-panel rounded-[1.5rem] p-6 flex flex-col gap-3">
+          <label class="font-sora text-lg font-bold text-pink-soft" for="age">1. Your Age</label>
+          <p class="text-text-muted text-sm">This helps PinkMuse adjust your music profile style.</p>
+          <input id="age" name="age" min="13" max="120" placeholder="e.g. 18" type="number" class="w-full rounded-2xl px-4 py-3" />
+        </div>
+
+        <div class="glass-panel rounded-[1.5rem] p-6 flex flex-col gap-3">
+          <label class="font-sora text-lg font-bold text-pink-soft flex justify-between" for="hours">
+            <span>2. Daily Listening Hours</span>
+            <span id="hours-display" class="text-sm font-hanken text-purple-soft">4 hrs</span>
+          </label>
+
+          <p class="text-text-muted text-sm">How much music usually stays with you in a day?</p>
+
+          <div class="flex items-center gap-3 pt-2">
+            <span class="material-symbols-outlined text-text-muted">volume_down</span>
+            <input id="hours" name="hours" min="0" max="24" value="4" type="range" class="w-full h-1 rounded-full cursor-pointer" />
+            <span class="material-symbols-outlined text-pink-soft">volume_up</span>
+          </div>
+
+          <div class="flex justify-between text-text-muted text-xs">
+            <span>0</span>
+            <span>24+</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-[1.5rem] p-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-2 mb-4">
+          <div>
+            <h2 class="font-sora text-lg font-bold text-pink-soft">3. Primary Platform</h2>
+            <p class="text-text-muted text-sm mt-1">Where do you usually discover or play music?</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <label class="cursor-pointer">
+            <input checked class="peer sr-only" name="platform" type="radio" value="spotify" />
+            <div class="choice-card px-5 py-3 rounded-full font-bold">Spotify</div>
+          </label>
+
+          <label class="cursor-pointer">
+            <input class="peer sr-only" name="platform" type="radio" value="youtube" />
+            <div class="choice-card px-5 py-3 rounded-full font-bold">YouTube</div>
+          </label>
+
+          <label class="cursor-pointer">
+            <input class="peer sr-only" name="platform" type="radio" value="radio" />
+            <div class="choice-card px-5 py-3 rounded-full font-bold">Radio / Other</div>
+          </label>
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-[1.5rem] p-6">
+        <h2 class="font-sora text-lg font-bold text-pink-soft">4. What are you doing right now?</h2>
+        <p class="text-text-muted text-sm mt-1 mb-4">Choose one or more situations. PinkMuse will shape the vibe around your moment.</p>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <label class="cursor-pointer">
+            <input class="peer sr-only" name="activity" type="checkbox" value="study" />
+            <div class="choice-card rounded-2xl p-4 flex flex-col items-center gap-2 text-center">
+              <span class="material-symbols-outlined text-3xl">menu_book</span>
+              <span class="font-bold text-sm">Study</span>
+              <span class="text-xs opacity-70">Focus mode</span>
+            </div>
+          </label>
+
+          <label class="cursor-pointer">
+            <input class="peer sr-only" name="activity" type="checkbox" value="gym" />
+            <div class="choice-card rounded-2xl p-4 flex flex-col items-center gap-2 text-center">
+              <span class="material-symbols-outlined text-3xl">fitness_center</span>
+              <span class="font-bold text-sm">Workout</span>
+              <span class="text-xs opacity-70">Power mode</span>
+            </div>
+          </label>
+
+          <label class="cursor-pointer">
+            <input checked class="peer sr-only" name="activity" type="checkbox" value="relax" />
+            <div class="choice-card rounded-2xl p-4 flex flex-col items-center gap-2 text-center">
+              <span class="material-symbols-outlined text-3xl">bedtime</span>
+              <span class="font-bold text-sm">Relax</span>
+              <span class="text-xs opacity-70">Soft mode</span>
+            </div>
+          </label>
+
+          <label class="cursor-pointer">
+            <input class="peer sr-only" name="activity" type="checkbox" value="outing" />
+            <div class="choice-card rounded-2xl p-4 flex flex-col items-center gap-2 text-center">
+              <span class="material-symbols-outlined text-3xl">nightlife</span>
+              <span class="font-bold text-sm">Going Out</span>
+              <span class="text-xs opacity-70">Social mode</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="glass-panel rounded-[1.5rem] p-6">
+          <h2 class="font-sora text-lg font-bold text-pink-soft">5. Current Mood</h2>
+          <p class="text-text-muted text-sm mt-1 mb-4">Pick the emotion closest to your current state.</p>
+
+          <div class="flex justify-between items-center bg-white/[0.055] rounded-2xl p-3 border border-white/10">
+            <label class="mood-choice text-3xl">
+              <input class="sr-only" name="mood" type="radio" value="chill" />
+              ☁️
+            </label>
+
+            <label class="mood-choice text-3xl">
+              <input checked class="sr-only" name="mood" type="radio" value="happy" />
+              ✨
+            </label>
+
+            <label class="mood-choice text-3xl">
+              <input class="sr-only" name="mood" type="radio" value="sad" />
+              🌧️
+            </label>
+
+            <label class="mood-choice text-3xl">
+              <input class="sr-only" name="mood" type="radio" value="fire" />
+              🔥
+            </label>
+          </div>
+
+          <div class="grid grid-cols-4 text-center text-xs text-text-muted mt-3">
+            <span>Chill</span>
+            <span>Bright</span>
+            <span>Low</span>
+            <span>Fire</span>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-[1.5rem] p-6">
+          <label class="font-sora text-lg font-bold text-pink-soft flex justify-between">
+            <span>6. Energy Vibe</span>
+            <span id="energy-display" class="text-sm font-hanken text-purple-soft">70%</span>
+          </label>
+
+          <p class="text-text-muted text-sm mt-1 mb-4">Do you need something soft or something vibrant?</p>
+
+          <div class="flex items-center gap-3 pt-2">
+            <span class="material-symbols-outlined text-text-muted">water_drop</span>
+            <input id="energy" name="energy" min="0" max="100" value="70" type="range" class="w-full h-1 rounded-full cursor-pointer" />
+            <span class="material-symbols-outlined text-pink-soft">bolt</span>
+          </div>
+
+          <div class="flex justify-between text-text-muted text-xs mt-3">
+            <span>Soft</span>
+            <span>Vibrant</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-[1.5rem] p-6">
+        <h2 class="font-sora text-lg font-bold text-pink-soft">7. What do you need from music right now?</h2>
+        <p class="text-text-muted text-sm mt-1 mb-4">Choose the main job your playlist should do for you.</p>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+          <label class="cursor-pointer">
+            <input checked class="peer sr-only" name="mission" type="radio" value="focus" />
+            <div class="choice-card rounded-2xl p-4 flex flex-col items-center gap-2 text-center">
+              <span class="material-symbols-outlined text-3xl">psychology</span>
+              <span class="font-bold text-sm">Focus Me</span>
+            </div>
+          </label>
+
+          <label class="cursor-pointer">
+            <input class="peer sr-only" name="mission" type="radio" value="calm" />
+            <div class="choice-card rounded-2xl p-4 flex flex-col items-center gap-2 text-center">
+              <span class="material-symbols-outlined text-3xl">spa</span>
+              <span class="font-bold text-sm">Calm Me Down</span>
+            </div>
+          </label>
+
+          <label class="cursor-pointer">
+            <input class="peer sr-only" name="mission" type="radio" value="hype" />
+            <div class="choice-card rounded-2xl p-4 flex flex-col items-center gap-2 text-center">
+              <span class="material-symbols-outlined text-3xl">bolt</span>
+              <span class="font-bold text-sm">Hype Me Up</span>
+            </div>
+          </label>
+
+          <label class="cursor-pointer">
+            <input class="peer sr-only" name="mission" type="radio" value="sleep" />
+            <div class="choice-card rounded-2xl p-4 flex flex-col items-center gap-2 text-center">
+              <span class="material-symbols-outlined text-3xl">bedtime</span>
+              <span class="font-bold text-sm">Help Me Sleep</span>
+            </div>
+          </label>
+
+          <label class="cursor-pointer">
+            <input class="peer sr-only" name="mission" type="radio" value="heal" />
+            <div class="choice-card rounded-2xl p-4 flex flex-col items-center gap-2 text-center">
+              <span class="material-symbols-outlined text-3xl">favorite</span>
+              <span class="font-bold text-sm">Heal My Mood</span>
+            </div>
+          </label>
+
+          <label class="cursor-pointer">
+            <input class="peer sr-only" name="mission" type="radio" value="confidence" />
+            <div class="choice-card rounded-2xl p-4 flex flex-col items-center gap-2 text-center">
+              <span class="material-symbols-outlined text-3xl">auto_awesome</span>
+              <span class="font-bold text-sm">Boost Confidence</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="glass-panel rounded-[1.5rem] p-6">
+          <label class="font-sora text-lg font-bold text-pink-soft flex justify-between">
+            <span>8. Stress Level</span>
+            <span id="stress-display" class="text-sm font-hanken text-purple-soft">50%</span>
+          </label>
+
+          <p class="text-text-muted text-sm mt-1 mb-4">How intense does your mind feel right now?</p>
+
+          <div class="flex items-center gap-3 pt-2">
+            <span class="material-symbols-outlined text-text-muted">self_improvement</span>
+            <input id="stress" name="stress" min="0" max="100" value="50" type="range" class="w-full h-1 rounded-full cursor-pointer" />
+            <span class="material-symbols-outlined text-pink-soft">warning</span>
+          </div>
+
+          <div class="flex justify-between text-text-muted text-xs mt-3">
+            <span>Peaceful</span>
+            <span>Overwhelmed</span>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-[1.5rem] p-6">
+          <h2 class="font-sora text-lg font-bold text-pink-soft">9. Lyrics Preference</h2>
+          <p class="text-text-muted text-sm mt-1 mb-4">Pick how much vocal presence you want.</p>
+
+          <div class="flex flex-wrap gap-3">
+            <label class="cursor-pointer">
+              <input checked class="peer sr-only" name="lyrics" type="radio" value="instrumental" />
+              <div class="choice-card rounded-full px-5 py-3 font-bold">Instrumental</div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input class="peer sr-only" name="lyrics" type="radio" value="soft_vocals" />
+              <div class="choice-card rounded-full px-5 py-3 font-bold">Soft Vocals</div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input class="peer sr-only" name="lyrics" type="radio" value="full_lyrics" />
+              <div class="choice-card rounded-full px-5 py-3 font-bold">Full Lyrics</div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-[1.5rem] p-6">
+        <h2 class="font-sora text-lg font-bold text-pink-soft">10. Discovery Style</h2>
+        <p class="text-text-muted text-sm mt-1 mb-4">How adventurous should PinkMuse be with your recommendations?</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <label class="cursor-pointer">
+            <input class="peer sr-only" name="discovery" type="radio" value="safe" />
+            <div class="choice-card rounded-2xl p-5 text-center">
+              <span class="material-symbols-outlined text-3xl block mb-2">home</span>
+              <span class="font-bold">Safe & Familiar</span>
+              <p class="text-xs opacity-70 mt-1">Comfort picks</p>
+            </div>
+          </label>
+
+          <label class="cursor-pointer">
+            <input checked class="peer sr-only" name="discovery" type="radio" value="balanced" />
+            <div class="choice-card rounded-2xl p-5 text-center">
+              <span class="material-symbols-outlined text-3xl block mb-2">equalizer</span>
+              <span class="font-bold">Balanced</span>
+              <p class="text-xs opacity-70 mt-1">Familiar + fresh</p>
+            </div>
+          </label>
+
+          <label class="cursor-pointer">
+            <input class="peer sr-only" name="discovery" type="radio" value="surprise" />
+            <div class="choice-card rounded-2xl p-5 text-center">
+              <span class="material-symbols-outlined text-3xl block mb-2">explore</span>
+              <span class="font-bold">Surprise Me</span>
+              <p class="text-xs opacity-70 mt-1">New sounds</p>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div id="formError" class="hidden rounded-2xl border border-red-300/30 bg-red-400/10 text-red-200 px-5 py-4 text-center"></div>
+
+      <div class="pt-4 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-text-muted text-sm text-center md:text-left">
+          Your answers will create a music persona, vibe score, playlist direction, and mood explanation.
+        </p>
+
+        <button type="submit" class="submit-btn w-full md:w-auto rounded-full px-8 py-4 font-extrabold flex items-center justify-center gap-2">
+          Create My Music Persona
+          <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+        </button>
+      </div>
+    </form>
+
+    <div class="h-24 md:hidden"></div>
+  </main>
+
+  <nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-[#120d10]/85 backdrop-blur-2xl border-t border-white/10">
+    <a href="index.html" class="flex flex-col items-center text-white/60">
+      <span class="material-symbols-outlined">home</span>
+      <span class="text-xs mt-1">Home</span>
+    </a>
+
+    <a href="survey.html" class="flex flex-col items-center text-pink-soft">
+      <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">music_note</span>
+      <span class="text-xs mt-1">Discover</span>
+    </a>
+
+    <a href="trends.html" class="flex flex-col items-center text-white/60">
+      <span class="material-symbols-outlined">trending_up</span>
+      <span class="text-xs mt-1">Trends</span>
+    </a>
+
+    <a href="tracking.html" class="flex flex-col items-center text-white/60">
+      <span class="material-symbols-outlined">account_circle</span>
+      <span class="text-xs mt-1">Profile</span>
+    </a>
+
+    <a href="result.html" class="flex flex-col items-center text-white/60">
+      <span class="material-symbols-outlined">auto_awesome</span>
+      <span class="text-xs mt-1">Result</span>
+    </a>
+  </nav>
+
+  <script>
+    function updateSurveyUI() {
+      const hoursInput = document.getElementById("hours");
+      const hoursDisplay = document.getElementById("hours-display");
+      const energyInput = document.getElementById("energy");
+      const energyDisplay = document.getElementById("energy-display");
+      const stressInput = document.getElementById("stress");
+      const stressDisplay = document.getElementById("stress-display");
+      const progressFill = document.getElementById("progressFill");
+      const progressText = document.getElementById("progressText");
+
+      if (hoursInput && hoursDisplay) {
+        hoursDisplay.textContent = `${hoursInput.value} hrs`;
+      }
+
+      if (energyInput && energyDisplay) {
+        energyDisplay.textContent = `${energyInput.value}%`;
+      }
+
+      if (stressInput && stressDisplay) {
+        stressDisplay.textContent = `${stressInput.value}%`;
+      }
+
+      const requiredGroups = [
+        document.getElementById("age")?.value,
+        document.querySelector('input[name="platform"]:checked')?.value,
+        document.querySelectorAll('input[name="activity"]:checked').length > 0,
+        document.querySelector('input[name="mood"]:checked')?.value,
+        document.querySelector('input[name="mission"]:checked')?.value,
+        document.querySelector('input[name="lyrics"]:checked')?.value,
+        document.querySelector('input[name="discovery"]:checked')?.value
+      ];
+
+      const completed = requiredGroups.filter(Boolean).length;
+      const percent = Math.round((completed / requiredGroups.length) * 100);
+
+      if (progressFill) {
+        progressFill.style.width = `${percent}%`;
+      }
+
+      if (progressText) {
+        progressText.textContent = `${percent}% completed`;
+      }
+    }
+
+    document.addEventListener("input", updateSurveyUI);
+    document.addEventListener("change", updateSurveyUI);
+    document.addEventListener("DOMContentLoaded", updateSurveyUI);
+  </script>
+
+  <script src="../assets/js/survey.js"></script>
+</body>
+</html>

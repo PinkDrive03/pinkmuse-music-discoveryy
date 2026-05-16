@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>PinkMuse - Rhythm of the Dream</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            background: "#120d10",
+            textMain: "#fff8f8",
+            textMuted: "rgba(255,248,248,.72)",
+            pinkSoft: "#ffc7dc",
+            pinkHot: "#ff8fbd",
+            purpleSoft: "#cdb2ff",
+            blueSoft: "#7bd3ff",
+            greenSoft: "#70f2a4",
+            goldSoft: "#ffdd78",
+            redSoft: "#ff5a6f"
+          },
+          fontFamily: {
+            sora: ["Sora", "sans-serif"],
+            hanken: ["Hanken Grotesk", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Hanken Grotesk", sans-serif;
+      background:
+        radial-gradient(circle at 18% 10%, rgba(255, 143, 189, 0.24), transparent 30%),
+        radial-gradient(circle at 82% 16%, rgba(168, 134, 255, 0.18), transparent 32%),
+        radial-gradient(circle at 50% 78%, rgba(123, 211, 255, 0.10), transparent 36%),
+        #120d10;
+      color: #fff8f8;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image:
+        linear-gradient(rgba(255,255,255,.42) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.42) 1px, transparent 1px);
+      background-size: 44px 44px;
+      z-index: 0;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 209, 220, 0.16);
+      box-shadow: 0 24px 80px rgba(255, 143, 189, 0.08);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      transition: all 0.3s ease;
+    }
+
+    .glass:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 28px 90px rgba(255, 143, 189, 0.14),
+        inset 0 1px 0 rgba(255,255,255,.08);
+    }
+
+    .hero-bg {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 143, 189, 0.22), transparent 35%),
+        radial-gradient(circle at 80% 30%, rgba(205, 178, 255, 0.18), transparent 32%),
+        radial-gradient(circle at 50% 90%, rgba(123, 211, 255, 0.10), transparent 38%);
+    }
+
+    .shine {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shine::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-120%);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent);
+      animation: shineMove 3.2s infinite;
+    }
+
+    @keyframes shineMove {
+      0% { transform: translateX(-120%); }
+      55%, 100% { transform: translateX(120%); }
+    }
+
+    .floaty {
+      animation: floaty 4.5s ease-in-out infinite;
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .sound-bar {
+      animation: equalize 1.15s ease-in-out infinite;
+      transform-origin: bottom;
+      background: linear-gradient(to top, #ff8fbd, #cdb2ff);
+    }
+
+    .sound-bar:nth-child(2) { animation-delay: .12s; }
+    .sound-bar:nth-child(3) { animation-delay: .24s; }
+    .sound-bar:nth-child(4) { animation-delay: .36s; }
+    .sound-bar:nth-child(5) { animation-delay: .48s; }
+    .sound-bar:nth-child(6) { animation-delay: .6s; }
+    .sound-bar:nth-child(7) { animation-delay: .72s; }
+
+    @keyframes equalize {
+      0%, 100% { transform: scaleY(.55); opacity: .65; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+  </style>
+</head>
+
+<body class="bg-background text-textMain min-h-screen overflow-x-hidden">
+  <header class="sticky top-0 z-50 bg-[#120d10]/80 backdrop-blur-2xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-5 md:px-16 py-4 flex items-center justify-between">
+      <a href="index.html" class="font-sora font-extrabold text-2xl tracking-tight text-pinkSoft">
+        PinkMuse
+      </a>
+
+      <nav class="hidden md:flex items-center gap-10 text-sm font-bold tracking-wide">
+        <a href="index.html" class="text-pinkSoft border-b border-pinkSoft pb-1">Home</a>
+        <a href="survey.html" class="text-white/70 hover:text-pinkSoft transition">Discover</a>
+        <a href="trends.html" class="text-white/70 hover:text-pinkSoft transition">Trends</a>
+        <a href="tracking.html" class="text-white/70 hover:text-pinkSoft transition">Profile</a>
+        <a href="result.html" class="text-white/70 hover:text-pinkSoft transition">Your Vibe</a>
+      </nav>
+
+      <a href="tracking.html" class="w-11 h-11 rounded-full glass flex items-center justify-center hover:scale-105 transition" title="Open profile tracking">
+        <span class="material-symbols-outlined text-pinkSoft">account_circle</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <section class="relative hero-bg px-5 md:px-16 pt-16 md:pt-24 pb-16 md:pb-24 overflow-hidden">
+      <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[78vw] h-[78vw] max-w-[760px] max-h-[760px] bg-pinkSoft/10 rounded-full blur-[120px] -z-10"></div>
+
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1.1fr_.9fr] gap-10 lg:gap-14 items-center">
+        <div>
+          <div class="inline-flex items-center gap-2 rounded-full border border-pinkSoft/20 bg-white/5 px-4 py-2 text-sm text-pinkSoft mb-6">
+            <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+            AI-powered music discovery
+          </div>
+
+          <p class="uppercase tracking-[0.35em] text-pinkSoft/80 text-xs font-bold mb-4">
+            Rhythm of the Dream
+          </p>
+
+          <h1 class="font-sora text-5xl md:text-7xl lg:text-8xl font-extrabold leading-[0.95] tracking-[-0.05em] mb-6">
+            Discover your personal music universe.
+          </h1>
+
+          <p class="max-w-2xl text-lg md:text-xl text-white/70 leading-8 mb-8">
+            PinkMuse reads your mood, stress, energy, habits, and listening purpose to create a personalized music persona, vibe profile, and track direction.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="survey.html" class="shine rounded-full bg-pinkSoft text-[#2d141c] px-8 py-4 font-extrabold shadow-[0_18px_45px_rgba(255,143,189,0.24)] hover:-translate-y-1 transition flex items-center justify-center gap-2">
+              Start Your Journey
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
+
+            <a href="trends.html" class="rounded-full glass px-8 py-4 font-bold text-pinkSoft hover:-translate-y-1 transition flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined">trending_up</span>
+              Explore Trends
+            </a>
+
+            <a href="tracking.html" class="rounded-full border border-pinkSoft/25 px-8 py-4 font-bold text-pinkSoft hover:bg-pinkSoft/10 hover:-translate-y-1 transition flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined">account_circle</span>
+              My Profile
+            </a>
+          </div>
+        </div>
+
+        <aside class="glass rounded-[2rem] p-6 md:p-8 floaty">
+          <div class="flex items-center justify-between mb-7">
+            <div>
+              <p class="text-sm uppercase tracking-[0.24em] text-pinkSoft/80 font-bold">Live Sound System</p>
+              <h2 class="font-sora text-3xl md:text-4xl font-bold mt-2">Mood Scanner</h2>
+            </div>
+
+            <div class="w-14 h-14 rounded-2xl bg-pinkSoft/15 flex items-center justify-center">
+              <span class="material-symbols-outlined text-pinkSoft text-[34px]">graphic_eq</span>
+            </div>
+          </div>
+
+          <div class="flex items-end justify-center gap-2 h-32 mb-7">
+            <div class="sound-bar w-4 h-12 rounded-full"></div>
+            <div class="sound-bar w-4 h-22 rounded-full"></div>
+            <div class="sound-bar w-4 h-16 rounded-full"></div>
+            <div class="sound-bar w-4 h-32 rounded-full"></div>
+            <div class="sound-bar w-4 h-20 rounded-full"></div>
+            <div class="sound-bar w-4 h-28 rounded-full"></div>
+            <div class="sound-bar w-4 h-14 rounded-full"></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 mb-6">
+            <div class="rounded-2xl bg-white/[0.055] p-4 border border-white/10">
+              <p class="text-white/55 text-sm">Mood Input</p>
+              <p class="font-sora text-2xl font-bold text-pinkSoft mt-1">Emotion</p>
+            </div>
+
+            <div class="rounded-2xl bg-white/[0.055] p-4 border border-white/10">
+              <p class="text-white/55 text-sm">AI Output</p>
+              <p class="font-sora text-2xl font-bold text-blueSoft mt-1">Persona</p>
+            </div>
+          </div>
+
+          <p class="text-white/70 leading-7">
+            Turn a simple quiz into a full music identity: main vibe, top matches, mood color, music DNA, and personal tracking dashboard.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="px-5 md:px-16 py-14 bg-[#120d10]">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-10">
+          <p class="uppercase tracking-[0.28em] text-pinkSoft/75 text-xs font-bold mb-3">
+            How it works
+          </p>
+          <h2 class="font-sora text-3xl md:text-5xl font-extrabold tracking-[-0.04em]">
+            From mood to music persona
+          </h2>
+          <p class="text-white/70 mt-4 max-w-2xl mx-auto leading-7">
+            PinkMuse combines mood, activity, stress, energy, lyrics preference, and discovery style into a personalized music recommendation experience.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <article class="glass rounded-[2rem] p-6">
+            <div class="w-14 h-14 rounded-2xl bg-pinkSoft/15 flex items-center justify-center mb-5">
+              <span class="material-symbols-outlined text-pinkSoft text-[34px]">psychology</span>
+            </div>
+            <h3 class="font-sora text-2xl font-bold mb-3">1. Read your moment</h3>
+            <p class="text-white/70 leading-7">
+              Tell PinkMuse what you are doing, how you feel, and what you need from music right now.
+            </p>
+          </article>
+
+          <article class="glass rounded-[2rem] p-6">
+            <div class="w-14 h-14 rounded-2xl bg-blueSoft/15 flex items-center justify-center mb-5">
+              <span class="material-symbols-outlined text-blueSoft text-[34px]">tune</span>
+            </div>
+            <h3 class="font-sora text-2xl font-bold mb-3">2. Build your vibe</h3>
+            <p class="text-white/70 leading-7">
+              The system calculates top matching vibes and turns them into a profile with music DNA and explanations.
+            </p>
+          </article>
+
+          <article class="glass rounded-[2rem] p-6">
+            <div class="w-14 h-14 rounded-2xl bg-greenSoft/15 flex items-center justify-center mb-5">
+              <span class="material-symbols-outlined text-greenSoft text-[34px]">monitoring</span>
+            </div>
+            <h3 class="font-sora text-2xl font-bold mb-3">3. Track your pattern</h3>
+            <p class="text-white/70 leading-7">
+              Open your profile dashboard to see mood signals, stress, energy, habits, and recent vibe history.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-5 md:px-16 py-14 pb-28">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[.85fr_1.15fr] gap-5">
+        <div class="glass rounded-[2rem] p-7">
+          <p class="uppercase tracking-[0.28em] text-pinkSoft/75 text-xs font-bold mb-3">
+            PinkMuse Features
+          </p>
+          <h2 class="font-sora text-3xl md:text-5xl font-extrabold tracking-[-0.04em] mb-5">
+            More than a genre picker
+          </h2>
+          <p class="text-white/70 leading-8">
+            PinkMuse is designed like a small music companion: it predicts a vibe, explains why, suggests tracks, shows trends, and tracks your personal listening profile.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <a href="survey.html" class="glass rounded-[2rem] p-6 block">
+            <span class="material-symbols-outlined text-pinkSoft text-[34px]">auto_awesome</span>
+            <h3 class="font-sora text-xl font-bold mt-4 mb-2">Discover</h3>
+            <p class="text-white/70">Take the music personality quiz and generate your current vibe.</p>
+          </a>
+
+          <a href="trends.html" class="glass rounded-[2rem] p-6 block">
+            <span class="material-symbols-outlined text-goldSoft text-[34px]">trending_up</span>
+            <h3 class="font-sora text-xl font-bold mt-4 mb-2">Trends</h3>
+            <p class="text-white/70">Explore trending vibes, mood colors, and listening missions.</p>
+          </a>
+
+          <a href="result.html" class="glass rounded-[2rem] p-6 block">
+            <span class="material-symbols-outlined text-blueSoft text-[34px]">graphic_eq</span>
+            <h3 class="font-sora text-xl font-bold mt-4 mb-2">Your Vibe</h3>
+            <p class="text-white/70">View your latest result, music persona, DNA, and starter playlist.</p>
+          </a>
+
+          <a href="tracking.html" class="glass rounded-[2rem] p-6 block">
+            <span class="material-symbols-outlined text-greenSoft text-[34px]">account_circle</span>
+            <h3 class="font-sora text-xl font-bold mt-4 mb-2">Profile Tracking</h3>
+            <p class="text-white/70">Track mood, habits, stress, energy, and recent vibe history.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="h-24 md:hidden"></div>
+  </main>
+
+  <nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-[#120d10]/85 backdrop-blur-2xl border-t border-white/10">
+    <a href="index.html" class="flex flex-col items-center text-pinkSoft">
+      <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">home</span>
+      <span class="text-xs mt-1">Home</span>
+    </a>
+
+    <a href="survey.html" class="flex flex-col items-center text-white/60">
+      <span class="material-symbols-outlined">music_note</span>
+      <span class="text-xs mt-1">Discover</span>
+    </a>
+
+    <a href="trends.html" class="flex flex-col items-center text-white/60">
+      <span class="material-symbols-outlined">trending_up</span>
+      <span class="text-xs mt-1">Trends</span>
+    </a>
+
+    <a href="tracking.html" class="flex flex-col items-center text-white/60">
+      <span class="material-symbols-outlined">account_circle</span>
+      <span class="text-xs mt-1">Profile</span>
+    </a>
+  </nav>
+
+  <footer class="hidden md:block bg-[#100d12] border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-16 py-8 flex items-center justify-between gap-6">
+      <div class="font-sora text-2xl font-extrabold text-pinkSoft">PinkMuse</div>
+      <p class="text-white/50">© 2026 PinkMuse. Rhythm of the Dream.</p>
+      <div class="flex gap-6 text-white/50">
+        <a href="survey.html" class="hover:text-pinkSoft transition">Discover</a>
+        <a href="trends.html" class="hover:text-pinkSoft transition">Trends</a>
+        <a href="tracking.html" class="hover:text-pinkSoft transition">Profile</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

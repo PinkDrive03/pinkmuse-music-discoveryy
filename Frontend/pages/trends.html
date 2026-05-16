@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>PinkMuse - Trends</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            background: "#120d10",
+            pinkSoft: "#ffc7dc",
+            pinkHot: "#ff8fbd",
+            purpleSoft: "#cdb2ff",
+            blueSoft: "#7bd3ff",
+            greenSoft: "#70f2a4",
+            goldSoft: "#ffdd78",
+            redSoft: "#ff5a6f",
+            textMain: "#fff8f8",
+            textMuted: "rgba(255,248,248,.72)"
+          },
+          fontFamily: {
+            sora: ["Sora", "sans-serif"],
+            hanken: ["Hanken Grotesk", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Hanken Grotesk", sans-serif;
+      background:
+        radial-gradient(circle at 18% 10%, rgba(255, 143, 189, 0.22), transparent 30%),
+        radial-gradient(circle at 82% 16%, rgba(168, 134, 255, 0.18), transparent 32%),
+        radial-gradient(circle at 50% 78%, rgba(123, 211, 255, 0.10), transparent 36%),
+        #120d10;
+      color: #fff8f8;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image:
+        linear-gradient(rgba(255,255,255,.42) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.42) 1px, transparent 1px);
+      background-size: 44px 44px;
+      z-index: 0;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 209, 220, 0.16);
+      box-shadow: 0 24px 80px rgba(255, 143, 189, 0.08);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      transition: all 0.3s ease;
+    }
+
+    .glass:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 28px 90px rgba(255, 143, 189, 0.14),
+        inset 0 1px 0 rgba(255,255,255,.08);
+    }
+
+    .trend-fill {
+      box-shadow: 0 0 18px rgba(255, 143, 189, 0.45);
+    }
+
+    .floaty {
+      animation: floaty 4.5s ease-in-out infinite;
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .shine {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shine::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-120%);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
+      animation: shineMove 3.2s infinite;
+    }
+
+    @keyframes shineMove {
+      0% { transform: translateX(-120%); }
+      55%, 100% { transform: translateX(120%); }
+    }
+
+    .signal-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.07), rgba(255,255,255,0.035));
+      border: 1px solid rgba(255, 209, 220, 0.14);
+      backdrop-filter: blur(22px);
+    }
+  </style>
+</head>
+
+<body class="bg-background text-textMain min-h-screen overflow-x-hidden">
+  <header class="sticky top-0 z-50 bg-[#120d10]/80 backdrop-blur-2xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-5 md:px-16 py-4 flex items-center justify-between">
+      <a href="index.html" class="font-sora font-extrabold text-2xl tracking-tight text-pinkSoft">
+        PinkMuse
+      </a>
+
+      <nav class="hidden md:flex items-center gap-10 text-sm font-bold tracking-wide">
+        <a href="index.html" class="text-white/70 hover:text-pinkSoft transition">Home</a>
+        <a href="survey.html" class="text-white/70 hover:text-pinkSoft transition">Discover</a>
+        <a href="trends.html" class="text-pinkSoft border-b border-pinkSoft pb-1">Trends</a>
+        <a href="tracking.html" class="text-white/70 hover:text-pinkSoft transition">Profile</a>
+        <a href="result.html" class="text-white/70 hover:text-pinkSoft transition">Your Vibe</a>
+      </nav>
+
+      <a href="tracking.html" class="w-11 h-11 rounded-full glass flex items-center justify-center hover:scale-105 transition" title="Open profile tracking">
+        <span class="material-symbols-outlined text-pinkSoft">account_circle</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <section class="px-5 md:px-16 pt-16 md:pt-24 pb-12">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1.05fr_.95fr] gap-10 items-center">
+        <div>
+          <div class="inline-flex items-center gap-2 rounded-full border border-pinkSoft/20 bg-white/5 px-4 py-2 text-sm text-pinkSoft mb-6">
+            <span class="material-symbols-outlined text-[18px]">trending_up</span>
+            Weekly mood intelligence
+          </div>
+
+          <p class="uppercase tracking-[0.35em] text-pinkSoft/80 text-xs font-bold mb-4">
+            PinkMuse Trends
+          </p>
+
+          <h1 class="font-sora text-5xl md:text-7xl lg:text-8xl font-extrabold leading-[0.95] tracking-[-0.05em] mb-6">
+            Trending Vibes This Week
+          </h1>
+
+          <p class="max-w-2xl text-lg md:text-xl text-white/70 leading-8 mb-8">
+            Explore what people are listening to based on mood, stress level, energy, music missions, and sound colors.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="survey.html" class="shine rounded-full bg-pinkSoft text-[#2d141c] px-8 py-4 font-bold shadow-[0_18px_45px_rgba(255,143,189,0.24)] hover:-translate-y-1 transition flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">auto_awesome</span>
+              Find My Vibe
+            </a>
+
+            <a href="tracking.html" class="rounded-full glass px-8 py-4 font-bold text-pinkSoft hover:-translate-y-1 transition flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined">account_circle</span>
+              Open Profile
+            </a>
+
+            <a href="result.html" class="rounded-full border border-pinkSoft/25 px-8 py-4 font-bold text-pinkSoft hover:bg-pinkSoft/10 hover:-translate-y-1 transition flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined">graphic_eq</span>
+              View Result
+            </a>
+          </div>
+        </div>
+
+        <aside class="glass rounded-[2rem] p-6 md:p-8 floaty">
+          <div class="flex items-center justify-between mb-7">
+            <div>
+              <p class="text-sm uppercase tracking-[0.24em] text-pinkSoft/80 font-bold">Mood Map</p>
+              <h2 class="font-sora text-3xl md:text-4xl font-bold mt-2">Live Listening Signals</h2>
+            </div>
+
+            <div class="w-14 h-14 rounded-2xl bg-pinkSoft/15 flex items-center justify-center">
+              <span class="material-symbols-outlined text-pinkSoft text-[34px]">radar</span>
+            </div>
+          </div>
+
+          <div class="space-y-5">
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="text-white/70">Focus Mode</span>
+                <strong class="text-blueSoft">91%</strong>
+              </div>
+              <div class="h-3 rounded-full bg-white/10 overflow-hidden">
+                <div class="trend-fill h-full rounded-full bg-gradient-to-r from-purpleSoft to-blueSoft" style="width:91%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="text-white/70">Confidence Mode</span>
+                <strong class="text-goldSoft">86%</strong>
+              </div>
+              <div class="h-3 rounded-full bg-white/10 overflow-hidden">
+                <div class="trend-fill h-full rounded-full bg-gradient-to-r from-pinkHot to-goldSoft" style="width:86%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="text-white/70">Energy Mode</span>
+                <strong class="text-redSoft">82%</strong>
+              </div>
+              <div class="h-3 rounded-full bg-white/10 overflow-hidden">
+                <div class="trend-fill h-full rounded-full bg-gradient-to-r from-redSoft to-purpleSoft" style="width:82%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="text-white/70">Sleep Mode</span>
+                <strong class="text-blueSoft">79%</strong>
+              </div>
+              <div class="h-3 rounded-full bg-white/10 overflow-hidden">
+                <div class="trend-fill h-full rounded-full bg-gradient-to-r from-blueSoft to-purpleSoft" style="width:79%"></div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="px-5 md:px-16 py-10">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <p class="uppercase tracking-[0.28em] text-pinkSoft/75 text-xs font-bold mb-3">
+              Trending Vibes
+            </p>
+            <h2 class="font-sora text-3xl md:text-5xl font-extrabold tracking-[-0.04em]">
+              Top music personas
+            </h2>
+          </div>
+
+          <p class="text-white/70 max-w-md leading-7">
+            These personas represent the most common listening moods inside PinkMuse this week.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <article class="glass rounded-[2rem] p-6">
+            <div class="w-14 h-14 rounded-2xl bg-purpleSoft/15 flex items-center justify-center mb-5">
+              <span class="material-symbols-outlined text-purpleSoft text-[34px]">self_improvement</span>
+            </div>
+            <p class="text-purpleSoft text-sm font-bold mb-2">#1 Most Used</p>
+            <h3 class="font-sora text-3xl font-bold mb-3">Lo-fi Chill</h3>
+            <p class="text-white/70 leading-7 mb-5">
+              Best for studying, coding, relaxing, and deep focus.
+            </p>
+            <div class="h-3 rounded-full bg-white/10 overflow-hidden mb-2">
+              <div class="h-full rounded-full bg-gradient-to-r from-purpleSoft to-blueSoft" style="width:91%"></div>
+            </div>
+            <p class="text-white/50 text-sm">91% popularity</p>
+          </article>
+
+          <article class="glass rounded-[2rem] p-6">
+            <div class="w-14 h-14 rounded-2xl bg-pinkSoft/15 flex items-center justify-center mb-5">
+              <span class="material-symbols-outlined text-pinkSoft text-[34px]">auto_awesome</span>
+            </div>
+            <p class="text-pinkSoft text-sm font-bold mb-2">Dreamy Pick</p>
+            <h3 class="font-sora text-3xl font-bold mb-3">Dream Pop</h3>
+            <p class="text-white/70 leading-7 mb-5">
+              Best for late-night thoughts, emotional reset, and soft cinematic moods.
+            </p>
+            <div class="h-3 rounded-full bg-white/10 overflow-hidden mb-2">
+              <div class="h-full rounded-full bg-gradient-to-r from-pinkHot to-purpleSoft" style="width:88%"></div>
+            </div>
+            <p class="text-white/50 text-sm">88% popularity</p>
+          </article>
+
+          <article class="glass rounded-[2rem] p-6">
+            <div class="w-14 h-14 rounded-2xl bg-redSoft/15 flex items-center justify-center mb-5">
+              <span class="material-symbols-outlined text-redSoft text-[34px]">bolt</span>
+            </div>
+            <p class="text-redSoft text-sm font-bold mb-2">Energy Spike</p>
+            <h3 class="font-sora text-3xl font-bold mb-3">EDM Pulse</h3>
+            <p class="text-white/70 leading-7 mb-5">
+              Best for workouts, nightlife, high energy, and hype moments.
+            </p>
+            <div class="h-3 rounded-full bg-white/10 overflow-hidden mb-2">
+              <div class="h-full rounded-full bg-gradient-to-r from-redSoft to-purpleSoft" style="width:82%"></div>
+            </div>
+            <p class="text-white/50 text-sm">82% popularity</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-5 md:px-16 py-10">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[.8fr_1.2fr] gap-5">
+        <div class="glass rounded-[2rem] p-7">
+          <p class="uppercase tracking-[0.28em] text-pinkSoft/75 text-xs font-bold mb-3">
+            Listening Missions
+          </p>
+
+          <h2 class="font-sora text-3xl font-bold mb-4">
+            What people need from music
+          </h2>
+
+          <p class="text-white/70 leading-8">
+            PinkMuse does not only track genres. It maps why people listen: to focus, calm down, sleep, heal, or feel more confident.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="glass rounded-[2rem] p-6">
+            <span class="material-symbols-outlined text-greenSoft text-[34px]">spa</span>
+            <h3 class="font-sora text-xl font-bold mt-4 mb-2">Calm Reset</h3>
+            <p class="text-white/70">Soft textures, green-blue mood colors, and lower energy.</p>
+          </div>
+
+          <div class="glass rounded-[2rem] p-6">
+            <span class="material-symbols-outlined text-goldSoft text-[34px]">stars</span>
+            <h3 class="font-sora text-xl font-bold mt-4 mb-2">Confidence Boost</h3>
+            <p class="text-white/70">Bright hooks, golden tones, and main-character energy.</p>
+          </div>
+
+          <div class="glass rounded-[2rem] p-6">
+            <span class="material-symbols-outlined text-blueSoft text-[34px]">bedtime</span>
+            <h3 class="font-sora text-xl font-bold mt-4 mb-2">Sleep Mode</h3>
+            <p class="text-white/70">Deep blue soundscapes, low beats, and quiet atmospheres.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-5 md:px-16 py-10">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <p class="uppercase tracking-[0.28em] text-pinkSoft/75 text-xs font-bold mb-3">
+              Mood Color System
+            </p>
+            <h2 class="font-sora text-3xl md:text-5xl font-extrabold tracking-[-0.04em]">
+              Colors change with emotion
+            </h2>
+          </div>
+
+          <p class="text-white/70 max-w-md leading-7">
+            Color makes each result feel alive: red for energy, green for calm, gold for confidence, blue for sleep, and violet for healing.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div class="rounded-3xl p-5 bg-redSoft/15 border border-redSoft/30">
+            <p class="text-redSoft font-bold mb-1">Red Pulse</p>
+            <p class="text-white/60 text-sm">Energy</p>
+          </div>
+
+          <div class="rounded-3xl p-5 bg-greenSoft/15 border border-greenSoft/30">
+            <p class="text-greenSoft font-bold mb-1">Healing Green</p>
+            <p class="text-white/60 text-sm">Calm</p>
+          </div>
+
+          <div class="rounded-3xl p-5 bg-goldSoft/15 border border-goldSoft/30">
+            <p class="text-goldSoft font-bold mb-1">Golden Glow</p>
+            <p class="text-white/60 text-sm">Confidence</p>
+          </div>
+
+          <div class="rounded-3xl p-5 bg-blueSoft/15 border border-blueSoft/30">
+            <p class="text-blueSoft font-bold mb-1">Deep Blue</p>
+            <p class="text-white/60 text-sm">Sleep</p>
+          </div>
+
+          <div class="rounded-3xl p-5 bg-purpleSoft/15 border border-purpleSoft/30">
+            <p class="text-purpleSoft font-bold mb-1">Velvet Violet</p>
+            <p class="text-white/60 text-sm">Healing</p>
+          </div>
+
+          <div class="rounded-3xl p-5 bg-pinkSoft/15 border border-pinkSoft/30">
+            <p class="text-pinkSoft font-bold mb-1">Rose Quartz</p>
+            <p class="text-white/60 text-sm">Dreamy</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="px-5 md:px-16 py-10 pb-28">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[.85fr_1.15fr] gap-5">
+        <div class="glass rounded-[2rem] p-7">
+          <p class="uppercase tracking-[0.28em] text-pinkSoft/75 text-xs font-bold mb-3">
+            Trend Insight
+          </p>
+
+          <h2 class="font-sora text-3xl md:text-5xl font-extrabold tracking-[-0.04em] mb-5">
+            Focus is the strongest pattern
+          </h2>
+
+          <p class="text-white/70 leading-8">
+            Based on this week’s trend map, users are mostly looking for calm focus playlists, followed by confidence-boosting pop, high-energy EDM, and sleep-friendly soundscapes.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="signal-card rounded-[2rem] p-6">
+            <span class="material-symbols-outlined text-blueSoft text-[34px]">menu_book</span>
+            <h3 class="font-sora text-xl font-bold mt-4 mb-2">Study Sessions</h3>
+            <p class="text-white/70">Lo-fi Chill remains the most stable vibe for study and work.</p>
+          </div>
+
+          <div class="signal-card rounded-[2rem] p-6">
+            <span class="material-symbols-outlined text-redSoft text-[34px]">fitness_center</span>
+            <h3 class="font-sora text-xl font-bold mt-4 mb-2">Workout Energy</h3>
+            <p class="text-white/70">EDM Pulse rises when users report high energy and low stress.</p>
+          </div>
+
+          <div class="signal-card rounded-[2rem] p-6">
+            <span class="material-symbols-outlined text-pinkSoft text-[34px]">favorite</span>
+            <h3 class="font-sora text-xl font-bold mt-4 mb-2">Emotional Reset</h3>
+            <p class="text-white/70">Dream Pop and R&B appear more when users choose healing missions.</p>
+          </div>
+
+          <div class="signal-card rounded-[2rem] p-6">
+            <span class="material-symbols-outlined text-goldSoft text-[34px]">stars</span>
+            <h3 class="font-sora text-xl font-bold mt-4 mb-2">Confidence Mode</h3>
+            <p class="text-white/70">Pop Energy is strongest for bright mood and confidence choices.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="h-24 md:hidden"></div>
+  </main>
+
+  <nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-[#120d10]/85 backdrop-blur-2xl border-t border-white/10">
+    <a href="index.html" class="flex flex-col items-center text-white/60">
+      <span class="material-symbols-outlined">home</span>
+      <span class="text-xs mt-1">Home</span>
+    </a>
+
+    <a href="survey.html" class="flex flex-col items-center text-white/60">
+      <span class="material-symbols-outlined">music_note</span>
+      <span class="text-xs mt-1">Discover</span>
+    </a>
+
+    <a href="trends.html" class="flex flex-col items-center text-pinkSoft">
+      <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">trending_up</span>
+      <span class="text-xs mt-1">Trends</span>
+    </a>
+
+    <a href="tracking.html" class="flex flex-col items-center text-white/60">
+      <span class="material-symbols-outlined">account_circle</span>
+      <span class="text-xs mt-1">Profile</span>
+    </a>
+
+    <a href="result.html" class="flex flex-col items-center text-white/60">
+      <span class="material-symbols-outlined">auto_awesome</span>
+      <span class="text-xs mt-1">Result</span>
+    </a>
+  </nav>
+</body>
+</html>
